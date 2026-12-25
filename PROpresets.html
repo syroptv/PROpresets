@@ -15,11 +15,7 @@
       --accent-text: #fde047;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -31,7 +27,6 @@
       flex-direction: column;
     }
 
-    /* Tryb OBS Browser Source: tylko sam baner na przezroczystym tle */
     body.obs-overlay-mode {
       background: transparent !important;
       padding: 0;
@@ -40,18 +35,9 @@
       overflow: hidden;
     }
 
-    body.obs-overlay-mode .container {
-      display: none !important;
-    }
-
-    #obsOverlayRoot {
-      display: none;
-    }
-
-    body.obs-overlay-mode #obsOverlayRoot {
-      display: block;
-      padding: 8px;
-    }
+    body.obs-overlay-mode .container { display: none !important; }
+    #obsOverlayRoot { display: none; }
+    body.obs-overlay-mode #obsOverlayRoot { display: block; padding: 8px; }
 
     .container {
       width: 100%;
@@ -62,9 +48,7 @@
       flex-direction: column;
     }
 
-    .main-content {
-      flex: 1;
-    }
+    .main-content { flex: 1; }
 
     .top-bar {
       position: relative;
@@ -87,20 +71,12 @@
       cursor: pointer;
       padding: 4px 12px;
       border-radius: 10px;
-      transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+      transition: color 0.15s, background 0.15s;
     }
 
-    .brand-btn:hover {
-      color: var(--accent-text);
-      background: var(--accent-soft);
-    }
+    .brand-btn:hover { color: var(--accent-text); background: var(--accent-soft); }
 
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
+    .search-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
 
     .search-input {
       flex: 1;
@@ -111,7 +87,6 @@
       color: #f0f0f0;
       font-family: inherit;
       font-size: 14px;
-      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
 
     .search-input::placeholder { color: #7c7c7c; }
@@ -139,9 +114,7 @@
     .section-panel[hidden],
     .folder-view[hidden],
     .banner-view[hidden],
-    .reviews-section[hidden] {
-      display: none;
-    }
+    .reviews-section[hidden] { display: none; }
 
     .search-section-title {
       font-size: 13px;
@@ -192,11 +165,7 @@
       margin-bottom: 10px;
     }
 
-    .main-tiles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
+    .main-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 
     .main-tile {
       background: #1e1e1e;
@@ -207,7 +176,7 @@
       font-family: inherit;
       cursor: pointer;
       text-align: left;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
 
     .main-tile:hover {
@@ -222,11 +191,7 @@
 
     .section-title { font-size: 20px; font-weight: 600; color: var(--accent-text); margin-bottom: 18px; }
 
-    .folders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
+    .folders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 
     .folder {
       display: flex;
@@ -281,7 +246,6 @@
     .empty-state { background: #181818; border: 1px dashed #333; border-radius: 10px; padding: 24px; color: #a3a3a3; line-height: 1.6; }
     code { color: var(--accent-text); }
 
-    /* Kreator baneru FACEIT */
     .banner-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: start; }
     @media (max-width: 780px) { .banner-grid { grid-template-columns: 1fr; } }
 
@@ -390,7 +354,6 @@
     .status-error { color: #f87171; }
     .status-ok { color: #4ade80; }
 
-    /* Opinie */
     .reviews-section { margin-top: auto; padding-top: 40px; }
     .reviews-divider { border: none; border-top: 1px solid #2b2b2b; margin-bottom: 24px; }
     .reviews-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
@@ -424,14 +387,7 @@
       </div>
 
       <div class="search-wrap">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Szukaj folderu lub pliku (np. wstawki, cs2, smutna, święta)..."
-          autocomplete="off"
-          oninput="handleSearchInput()"
-        >
+        <input type="search" id="searchInput" class="search-input" placeholder="Szukaj folderu lub pliku (np. wstawki, cs2, smutna, święta)..." autocomplete="off" oninput="handleSearchInput()">
         <button type="button" id="clearSearchBtn" class="clear-btn" onclick="clearSearch()" hidden>Wyczyść</button>
       </div>
 
@@ -493,7 +449,6 @@
         <div id="folderContent"></div>
       </section>
 
-      <!-- Widok: Streaming / Baner FACEIT -->
       <section id="bannerView" class="banner-view" aria-live="polite" hidden>
         <div class="folder-header">
           <button type="button" class="back-btn" onclick="goHome()">← Wróć na stronę główną</button>
@@ -631,9 +586,7 @@
 
     const streamingRootNodes = {
       sceny: {
-        name: 'Sceny',
-        icon: '🖥️',
-        path: 'streaming/sceny',
+        name: 'Sceny', icon: '🖥️', path: 'streaming/sceny',
         children: [
           { name: 'Start', icon: '▶️', path: 'streaming/sceny/start' },
           { name: 'Przerwa', icon: '⏸️', path: 'streaming/sceny/przerwa' },
@@ -647,14 +600,10 @@
       },
       przejscia: { name: 'Przejścia', icon: '⚡', path: 'streaming/przejscia', leafOnly: true },
       inne: {
-        name: 'Inne elementy',
-        icon: '🧩',
-        path: 'streaming/inne-elementy',
+        name: 'Inne elementy', icon: '🧩', path: 'streaming/inne-elementy',
         children: [
           {
-            name: 'Tematyczne',
-            path: 'streaming/inne-elementy/tematyczne',
-            featured: true,
+            name: 'Tematyczne', path: 'streaming/inne-elementy/tematyczne', featured: true,
             children: [
               { name: 'Święta', icon: '🎄', path: 'streaming/inne-elementy/tematyczne/swieta' },
               { name: 'Wielkanoc', icon: '🐣', path: 'streaming/inne-elementy/tematyczne/wielkanoc' },
@@ -678,7 +627,7 @@
       nick: 'Wpisz nick',
       lvl: '-',
       elo: '-',
-      kd: '-',
+      kd: '—',
       form: 'Ostatnie 5: —'
     };
 
@@ -688,19 +637,60 @@
       return div.innerHTML;
     }
 
+    function normalizeFaceitPayload(raw, fallbackNick) {
+      const src = raw && typeof raw === 'object' ? (raw.data || raw.payload || raw) : {};
+      const lifetime = src.lifetime || (src.stats && src.stats.lifetime) || {};
+
+      const nick = src.nick || src.nickname || fallbackNick || 'Gracz';
+      const lvl = src.lvl ?? src.level ?? src.skill_level ?? '-';
+      const elo = src.elo ?? src.faceit_elo ?? '-';
+
+      const kdRaw =
+        src.kd ??
+        src.k_d ??
+        src.averageKd ??
+        lifetime['Average K/D Ratio'] ??
+        lifetime.k6 ??
+        lifetime.k5 ??
+        null;
+
+      let kd = '—';
+      if (kdRaw !== null && kdRaw !== undefined && String(kdRaw).trim() !== '') {
+        const num = Number(String(kdRaw).replace(',', '.'));
+        kd = Number.isFinite(num) ? num.toFixed(2) : String(kdRaw);
+      }
+
+      let form = 'Ostatnie 5: —';
+      const rawForm = src.form ?? src.last5 ?? src.recentResults ?? lifetime.s0;
+      if (Array.isArray(rawForm) && rawForm.length > 0) {
+        const mapped = rawForm.slice(0, 5).map(v => {
+          const s = String(v).toUpperCase();
+          if (s === '1' || s === 'W' || s === 'WIN') return 'W';
+          if (s === '0' || s === 'L' || s === 'LOSS') return 'L';
+          return s;
+        });
+        form = 'Ostatnie 5: ' + mapped.join(' ');
+      } else if (typeof rawForm === 'string' && rawForm.trim() !== '') {
+        form = rawForm.startsWith('Ostatnie') ? rawForm : `Ostatnie 5: ${rawForm.trim()}`;
+      }
+
+      return { nick, lvl, elo, kd, form };
+    }
+
     function buildBannerMarkup(data, theme, showElo, showKd, showForm) {
+      const safe = normalizeFaceitPayload(data, data && data.nick);
       return `
         <div class="faceit-banner theme-${escapeHtml(theme)}">
           <div class="faceit-left">
-            <div class="faceit-lvl">${escapeHtml(data.lvl)}</div>
+            <div class="faceit-lvl">${escapeHtml(safe.lvl)}</div>
             <div>
-              <div class="faceit-nick">${escapeHtml(data.nick)}</div>
-              ${showForm ? `<div class="faceit-sub">${escapeHtml(data.form)}</div>` : ''}
+              <div class="faceit-nick">${escapeHtml(safe.nick)}</div>
+              ${showForm ? `<div class="faceit-sub">${escapeHtml(safe.form)}</div>` : ''}
             </div>
           </div>
           <div class="faceit-stats">
-            ${showElo ? `<div><div class="faceit-stat-val">${escapeHtml(data.elo)}</div><div class="faceit-stat-lbl">ELO</div></div>` : ''}
-            ${showKd ? `<div><div class="faceit-stat-val">${escapeHtml(data.kd)}</div><div class="faceit-stat-lbl">K/D</div></div>` : ''}
+            ${showElo ? `<div><div class="faceit-stat-val">${escapeHtml(safe.elo)}</div><div class="faceit-stat-lbl">ELO</div></div>` : ''}
+            ${showKd ? `<div><div class="faceit-stat-val">${escapeHtml(safe.kd)}</div><div class="faceit-stat-lbl">K/D</div></div>` : ''}
           </div>
         </div>
       `;
@@ -713,7 +703,8 @@
       if (FACEIT_PROXY_URL) {
         const res = await fetch(FACEIT_PROXY_URL + encodeURIComponent(cleanNick));
         if (!res.ok) throw new Error('Nie znaleziono gracza lub błąd proxy.');
-        return await res.json();
+        const json = await res.json();
+        return normalizeFaceitPayload(json, cleanNick);
       }
 
       const userRes = await fetch(`https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`);
@@ -724,37 +715,25 @@
 
       const cs2 = (payload.games && (payload.games.cs2 || payload.games.csgo)) || {};
       const playerId = payload.id;
-      const lvl = cs2.skill_level ?? '-';
-      const elo = cs2.faceit_elo ?? '-';
-
-      let kd = '-';
-      let form = 'Ostatnie 5: —';
+      let lifetime = {};
 
       try {
         const gameKey = payload.games && payload.games.cs2 ? 'cs2' : 'csgo';
         const statsRes = await fetch(`https://api.faceit.com/stats/v1/stats/users/${playerId}/games/${gameKey}`);
         if (statsRes.ok) {
           const statsJson = await statsRes.json();
-          const lifetime = statsJson && statsJson.lifetime;
-          if (lifetime) {
-            if (lifetime.k6 != null) kd = String(lifetime.k6);
-            else if (lifetime.k5 != null) kd = String(lifetime.k5);
-            if (Array.isArray(lifetime.s0) && lifetime.s0.length > 0) {
-              form = 'Ostatnie 5: ' + lifetime.s0.map(v => (v === '1' ? 'W' : 'L')).join(' ');
-            }
-          }
+          lifetime = (statsJson && statsJson.lifetime) || {};
         }
       } catch {
-        // Zostawiamy LVL i ELO
+        lifetime = {};
       }
 
-      return {
+      return normalizeFaceitPayload({
         nick: payload.nickname || cleanNick,
-        lvl,
-        elo,
-        kd,
-        form
-      };
+        lvl: cs2.skill_level ?? '-',
+        elo: cs2.faceit_elo ?? '-',
+        lifetime
+      }, cleanNick);
     }
 
     async function fetchAndUpdateFaceit() {
@@ -773,7 +752,7 @@
         faceitData = await fetchFaceitProfile(nickInput);
         statusEl.className = 'banner-hint status-ok';
         statusEl.textContent = `Pobrano profil: ${faceitData.nick} (LVL ${faceitData.lvl}, ${faceitData.elo} ELO).`;
-      } catch (err) {
+      } catch {
         faceitData = {
           nick: nickInput,
           lvl: '?',
@@ -797,10 +776,7 @@
 
       document.getElementById('faceitBannerStage').innerHTML = buildBannerMarkup(
         { ...faceitData, nick: nickForUrl || 'Wpisz nick' },
-        theme,
-        showElo,
-        showKd,
-        showForm
+        theme, showElo, showKd, showForm
       );
 
       const base = window.location.href.split('?')[0];
@@ -831,10 +807,7 @@
       const root = document.getElementById('obsOverlayRoot');
       root.innerHTML = buildBannerMarkup(
         { nick: nick || 'Brak nicku', lvl: '...', elo: '...', kd: '...', form: 'Ładowanie statystyk...' },
-        theme,
-        showElo,
-        showKd,
-        showForm
+        theme, showElo, showKd, showForm
       );
 
       if (nick) {
@@ -844,10 +817,7 @@
         } catch {
           root.innerHTML = buildBannerMarkup(
             { nick, lvl: '?', elo: '—', kd: '—', form: 'Błąd pobierania danych' },
-            theme,
-            showElo,
-            showKd,
-            showForm
+            theme, showElo, showKd, showForm
           );
         }
       }
