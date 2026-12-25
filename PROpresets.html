@@ -577,9 +577,7 @@
   </div>
 
   <script>
-    // Opcjonalnie: jeśli kiedyś wrzucisz własny Cloudflare Worker / proxy z kluczem API FACEIT, wklej tu jego adres:
-    // np. const FACEIT_PROXY_URL = 'https://twoj-worker.workers.dev/?nick=';
-    const FACEIT_PROXY_URL = '';
+    const FACEIT_PROXY_URL = 'https://propresets-faceit.borys-szlachcikowski.workers.dev/?nick=';
 
     const filesByFolder = {
       'sfx/smutna-muzyka': [],
@@ -676,7 +674,6 @@
     let isStreamingRoot = false;
     let searchQuery = '';
 
-    // Aktualny stan danych gracza pobranych z FACEIT
     let faceitData = {
       nick: 'Wpisz nick',
       lvl: '-',
@@ -713,14 +710,12 @@
       const cleanNick = (nick || '').trim();
       if (!cleanNick) throw new Error('Wpisz nick z FACEIT.');
 
-      // 1) Jeśli podano własne proxy, użyj go
       if (FACEIT_PROXY_URL) {
         const res = await fetch(FACEIT_PROXY_URL + encodeURIComponent(cleanNick));
         if (!res.ok) throw new Error('Nie znaleziono gracza lub błąd proxy.');
         return await res.json();
       }
 
-      // 2) Próba bezpośrednia z publicznego API FACEIT
       const userRes = await fetch(`https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`);
       if (!userRes.ok) throw new Error('Nie znaleziono takiego nicku na FACEIT.');
       const userJson = await userRes.json();
@@ -750,7 +745,7 @@
           }
         }
       } catch {
-        // Jeśli endpoint statystyk nie odpowie, zostawiamy LVL i ELO
+        // Zostawiamy LVL i ELO
       }
 
       return {
@@ -787,7 +782,7 @@
           form: 'Nie udało się pobrać (CORS lub zły nick)'
         };
         statusEl.className = 'banner-hint status-error';
-        statusEl.textContent = 'Nie udało się pobrać danych wprost z przeglądarki (FACEIT bywa blokowane przez CORS lub podano zły nick).';
+        statusEl.textContent = 'Nie udało się pobrać danych (sprawdź dokładny nick lub czy Worker działa).';
       }
 
       renderFaceitPreviewAndUrl();
