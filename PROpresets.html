@@ -6,7 +6,7 @@
   <title>PROpresets — Biblioteka SFX i VFX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --accent: #facc15;
@@ -37,11 +37,11 @@
 
     body.obs-overlay-mode .container { display: none !important; }
     #obsOverlayRoot { display: none; }
-    body.obs-overlay-mode #obsOverlayRoot { display: block; padding: 8px; }
+    body.obs-overlay-mode #obsOverlayRoot { display: block; padding: 12px; }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       flex: 1;
       display: flex;
@@ -51,7 +51,6 @@
     .main-content { flex: 1; }
 
     .top-bar {
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -67,17 +66,14 @@
       font-size: 36px;
       font-weight: 700;
       letter-spacing: 1px;
-      text-align: center;
       cursor: pointer;
       padding: 4px 12px;
       border-radius: 10px;
-      transition: color 0.15s, background 0.15s;
     }
 
     .brand-btn:hover { color: var(--accent-text); background: var(--accent-soft); }
 
     .search-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-
     .search-input {
       flex: 1;
       background: #1a1a1a;
@@ -88,15 +84,6 @@
       font-family: inherit;
       font-size: 14px;
     }
-
-    .search-input::placeholder { color: #7c7c7c; }
-    .search-input:focus {
-      outline: none;
-      background: #202020;
-      border-color: var(--accent);
-      box-shadow: 0 0 14px var(--accent-soft);
-    }
-
     .clear-btn {
       background: #1f1f1f;
       color: var(--accent-text);
@@ -124,7 +111,6 @@
       color: var(--accent-text);
       margin: 18px 0 10px;
     }
-
     .search-folder-card { flex-direction: column; align-items: flex-start; gap: 8px; }
     .search-folder-top { display: flex; align-items: center; gap: 10px; width: 100%; }
     .search-kind-badge {
@@ -151,7 +137,6 @@
       font-size: 14px;
       cursor: pointer;
     }
-
     .back-btn:hover { border-color: var(--accent); }
 
     .category-block { margin-bottom: 28px; }
@@ -166,7 +151,6 @@
     }
 
     .main-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-
     .main-tile {
       background: #1e1e1e;
       border: 2px solid #2e2e2e;
@@ -178,37 +162,18 @@
       text-align: left;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
-
-    .main-tile:hover {
-      background: #262626;
-      border-color: var(--accent);
-      box-shadow: 0 0 16px var(--accent-soft);
-      transform: translateY(-2px);
-    }
-
+    .main-tile:hover { background: #262626; border-color: var(--accent); transform: translateY(-2px); }
     .main-tile-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
     .main-tile-hint { font-size: 13px; color: #9ca3af; }
 
     .section-title { font-size: 20px; font-weight: 600; color: var(--accent-text); margin-bottom: 18px; }
-
     .folders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-
     .folder {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #1e1e1e;
-      border: 1px solid #2e2e2e;
-      border-radius: 10px;
-      padding: 18px 16px;
-      color: #f0f0f0;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
+      display: flex; align-items: center; gap: 12px;
+      background: #1e1e1e; border: 1px solid #2e2e2e; border-radius: 10px;
+      padding: 18px 16px; color: #f0f0f0; font-family: inherit; font-size: 15px; font-weight: 500;
+      cursor: pointer; text-align: left;
     }
-
     .folder:hover { background: #272727; border-color: var(--accent); }
     .folder.featured { background: var(--accent-active-bg); border-color: var(--accent); color: var(--accent-text); }
     .folder-icon { font-size: 22px; }
@@ -218,14 +183,8 @@
 
     .files-list { display: flex; flex-direction: column; gap: 12px; }
     .file-card {
-      background: #1e1e1e;
-      border: 1px solid #2e2e2e;
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      cursor: pointer;
+      background: #1e1e1e; border: 1px solid #2e2e2e; border-radius: 10px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer;
     }
     .file-card.preview-open { border-color: var(--accent); }
     .file-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -246,8 +205,9 @@
     .empty-state { background: #181818; border: 1px dashed #333; border-radius: 10px; padding: 24px; color: #a3a3a3; line-height: 1.6; }
     code { color: var(--accent-text); }
 
-    .banner-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: start; }
-    @media (max-width: 780px) { .banner-grid { grid-template-columns: 1fr; } }
+    /* Kreator baneru FACEIT */
+    .banner-grid { display: grid; grid-template-columns: 1.08fr 1.18fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .banner-grid { grid-template-columns: 1fr; } }
 
     .banner-controls,
     .banner-preview-card {
@@ -257,13 +217,15 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .field-group { display: flex; flex-direction: column; gap: 6px; }
-    .field-label { font-size: 12px; font-weight: 600; color: #d1d5db; text-transform: uppercase; letter-spacing: 0.7px; }
+    .field-group { display: flex; flex-direction: column; gap: 8px; }
+    .field-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-label { font-size: 12px; font-weight: 700; color: #e5e7eb; text-transform: uppercase; letter-spacing: 0.7px; }
+    .field-value-badge { font-size: 12px; font-weight: 700; color: var(--accent-text); }
     .field-row { display: flex; gap: 8px; }
-    .field-input, .field-select {
+    .field-input {
       flex: 1;
       background: #121212;
       border: 1px solid #333;
@@ -274,86 +236,297 @@
       font-size: 14px;
     }
 
-    .checkbox-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #d1d5db; }
-    .checkbox-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    /* Picker 25 kolorów z podglądem obok każdego koloru */
+    .color-picker { position: relative; }
+    .color-trigger {
+      width: 100%;
+      background: #121212;
+      border: 1px solid #333;
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .color-trigger:hover { border-color: var(--accent); }
+    .color-trigger-left { display: flex; align-items: center; gap: 10px; }
+    .color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25);
+    }
+    .color-menu {
+      margin-top: 6px;
+      background: #111111;
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .color-menu.open { display: flex; }
+    .color-option {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 7px 10px;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .color-option:hover { background: #1d1d1d; border-color: #3a3a3a; }
+    .color-option.active { background: var(--accent-active-bg); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
+    .color-code { margin-left: auto; font-size: 11px; color: #8c8c8c; font-family: monospace; }
+
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .range-slider { flex: 1; accent-color: var(--accent); cursor: pointer; height: 6px; }
+    .pill-mini-btn {
+      background: #131313; border: 1px solid #333; border-radius: 8px;
+      padding: 7px 10px; color: #d1d5db; font-family: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill-mini-btn.active { background: var(--accent-active-bg); border-color: var(--accent); color: var(--accent-text); }
+
+    .seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-btn {
+      background: #131313; border: 1px solid #333; border-radius: 8px;
+      padding: 9px 10px; color: #d1d5db; font-family: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .seg-btn.active { background: var(--accent-active-bg); border-color: var(--accent); color: var(--accent-text); }
+
+    .effects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 290px; overflow-y: auto; padding-right: 2px; }
+    .effect-btn {
+      background: #131313; border: 1px solid #333; border-radius: 9px;
+      padding: 9px 11px; color: #d1d5db; font-family: inherit; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: left;
+    }
+    .effect-btn.active { background: rgba(250, 204, 21, 0.14); border-color: var(--accent); color: var(--accent-text); }
+    .effect-btn.clear-effect.active { background: rgba(239, 68, 68, 0.14); border-color: #f87171; color: #fca5a5; }
 
     .obs-link-box { display: flex; gap: 8px; flex-wrap: wrap; }
     .obs-link-input {
-      flex: 1;
-      min-width: 220px;
-      background: #121212;
-      border: 1px solid #333;
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: var(--accent-text);
-      font-family: monospace;
-      font-size: 12px;
+      flex: 1; min-width: 220px; background: #121212; border: 1px solid #333;
+      border-radius: 8px; padding: 10px 12px; color: var(--accent-text); font-family: monospace; font-size: 12px;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #121212;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--accent); color: #121212; border: none; border-radius: 8px;
+      padding: 10px 16px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     .banner-stage {
       background: repeating-conic-gradient(#1f1f1f 0% 25%, #161616 0% 50%) 50% / 20px 20px;
-      border: 1px dashed #3a3a3a;
-      border-radius: 10px;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 180px;
+      border: 1px dashed #3a3a3a; border-radius: 10px; padding: 28px;
+      display: flex; align-items: center; justify-content: center; min-height: 200px;
     }
 
+    /* Bazowy baner (tylko LVL + NICK + ELO) */
     .faceit-banner {
-      width: 540px;
-      max-width: 100%;
-      border-radius: 14px;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border: 2px solid var(--accent);
-      background: linear-gradient(135deg, #161616 0%, #241f0b 100%);
+      --b-bg: linear-gradient(135deg, #161616 0%, #2a2207 100%);
+      --b-border: #facc15;
+      --b-nick-fg: #ffffff;
+      --b-sub-fg: #cbd5e1;
+      --b-elo-fg: #fde047;
+      --b-radius: 14px;
+      --b-opacity: 1;
+      --b-bg-text-opacity: 0.14;
+      --b-gap: 16px;
+      --b-pad-x: 22px;
+      --b-pad-y: 18px;
+      --b-width: 540px;
+
+      position: relative; overflow: hidden; width: var(--b-width); max-width: 100%;
+      opacity: var(--b-opacity);
+      border-radius: var(--b-radius); padding: var(--b-pad-y) var(--b-pad-x);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--b-gap);
+      border: 2px solid var(--b-border); background: var(--b-bg);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: border-radius 0.12s, padding 0.15s, gap 0.15s, opacity 0.12s;
     }
 
-    .faceit-banner.theme-dark { border-color: #52525b; background: linear-gradient(135deg, #111113 0%, #1f1f23 100%); }
-    .faceit-banner.theme-orange { border-color: #ff5500; background: linear-gradient(135deg, #16110e 0%, #2d160a 100%); }
+    .faceit-banner.compact-tight { --b-gap: 8px; --b-pad-x: 14px; --b-pad-y: 14px; --b-width: 410px; }
+    .faceit-banner.compact-normal { --b-gap: 18px; --b-pad-x: 22px; --b-pad-y: 18px; --b-width: 540px; }
+    .faceit-banner.compact-wide { --b-gap: 48px; --b-pad-x: 32px; --b-pad-y: 22px; --b-width: 680px; }
 
-    .faceit-left { display: flex; align-items: center; gap: 14px; }
-    .faceit-lvl {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
-      background: #ff5500;
-      color: #fff;
-      font-size: 24px;
-      font-weight: 700;
+    /* Dowolny napis na tle baneru */
+    .faceit-bg-text {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      color: var(--b-border);
+      opacity: var(--b-bg-text-opacity);
+      user-select: none;
     }
-    .faceit-nick { font-size: 22px; font-weight: 700; line-height: 1.15; }
-    .faceit-sub { font-size: 12px; color: #d1d5db; margin-top: 3px; }
-    .faceit-stats { display: flex; gap: 14px; text-align: right; }
-    .faceit-stat-val { font-size: 18px; font-weight: 700; color: var(--accent-text); }
-    .faceit-stat-lbl { font-size: 10px; color: #9ca3af; text-transform: uppercase; }
+
+    .faceit-content { position: relative; z-index: 2; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--b-gap); }
+    .faceit-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+    .faceit-lvl-circle {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: #141414;
+      border: 3px solid var(--lvl-color, #9ca3af);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+      color: var(--lvl-color, #ffffff);
+      font-size: 21px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .faceit-nick { font-size: 23px; font-weight: 700; line-height: 1.1; color: var(--b-nick-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .faceit-elo-box { text-align: right; flex-shrink: 0; }
+    .faceit-elo-val { font-size: 24px; font-weight: 800; color: var(--b-elo-fg); line-height: 1.05; }
+    .faceit-elo-lbl { font-size: 10px; color: var(--b-sub-fg); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Efekty nakładane (można łączyć kilka naraz!) */
+    .fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+
+    .fx-snow .fx-snow-layer {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(2.5px 2.5px at 12% 15%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 34% 45%, rgba(255,255,255,0.85) 90%, transparent),
+        radial-gradient(3px 3px at 62% 20%, #fff 90%, transparent),
+        radial-gradient(2px 2px at 84% 55%, rgba(255,255,255,0.8) 90%, transparent);
+      animation: snowFall 2.8s linear infinite;
+    }
+    @keyframes snowFall { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+
+    .fx-drift .fx-drift-layer {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
+      background: linear-gradient(to top, rgba(255,255,255,0.92), rgba(255,255,255,0.25) 70%, transparent);
+      border-top-left-radius: 50% 100%; border-top-right-radius: 50% 100%;
+    }
+
+    .fx-lights .fx-lights-layer {
+      position: absolute; top: 4px; left: 8px; right: 8px; height: 8px;
+      background-image: radial-gradient(circle, #ff3b30 3px, transparent 4px), radial-gradient(circle, #ffd60a 3px, transparent 4px),
+        radial-gradient(circle, #32d74b 3px, transparent 4px), radial-gradient(circle, #0a84ff 3px, transparent 4px);
+      background-size: 44px 8px; background-position: 0 0, 11px 0, 22px 0, 33px 0;
+      animation: lightsBlink 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes lightsBlink { 0% { opacity: 0.45; } 100% { opacity: 1; filter: drop-shadow(0 0 7px #ffd60a); } }
+
+    .fx-fireworks .fx-fireworks-layer {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 18% 28%, rgba(255,214,10,0.65), transparent 14%),
+        radial-gradient(circle at 80% 30%, rgba(255,59,48,0.65), transparent 16%),
+        radial-gradient(circle at 52% 72%, rgba(56,189,248,0.6), transparent 15%);
+      animation: fwPulse 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes fwPulse { 0% { transform: scale(0.88); opacity: 0.35; } 100% { transform: scale(1.08); opacity: 0.95; } }
+
+    .fx-flash .fx-flash-layer { position: absolute; inset: 0; box-shadow: inset 0 0 18px var(--b-border); animation: flashPulse 1.5s ease-in-out infinite; }
+    @keyframes flashPulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+    .fx-sparks .fx-sparks-layer {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(2px 2px at 20% 80%, #fb923c, transparent), radial-gradient(2.5px 2.5px at 45% 65%, #facc15, transparent),
+        radial-gradient(2px 2px at 72% 85%, #ef4444, transparent), radial-gradient(2px 2px at 90% 60%, #fde047, transparent);
+      animation: sparksRise 1.3s linear infinite;
+    }
+    @keyframes sparksRise { 0% { transform: translateY(20%); opacity: 0.9; } 100% { transform: translateY(-45%); opacity: 0; } }
+
+    .fx-scan .fx-scan-layer {
+      position: absolute; left: 0; right: 0; height: 22px;
+      background: linear-gradient(to bottom, transparent, var(--b-border), transparent);
+      opacity: 0.45;
+      animation: scanMove 2.2s linear infinite;
+    }
+    @keyframes scanMove { 0% { top: -24px; } 100% { top: 100%; } }
+
+    .fx-confetti .fx-confetti-layer {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(45deg, #facc15 2px, transparent 2px),
+        linear-gradient(-45deg, #ff2a85 2px, transparent 2px),
+        linear-gradient(45deg, #00f0ff 2px, transparent 2px),
+        linear-gradient(-45deg, #22c55e 2px, transparent 2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 6px, 8px 18px, 22px 12px;
+      animation: confettiDrift 2.4s linear infinite;
+    }
+    @keyframes confettiDrift { 0% { transform: translateY(-30%); } 100% { transform: translateY(30%); } }
+
+    .fx-matrix .fx-matrix-layer {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(to bottom, rgba(34, 197, 94, 0.22) 0px, rgba(34, 197, 94, 0.22) 2px, transparent 2px, transparent 7px);
+      animation: matrixScroll 1.8s linear infinite;
+    }
+    @keyframes matrixScroll { 0% { background-position: 0 0; } 100% { background-position: 0 42px; } }
+
+    .fx-plasma .fx-plasma-layer {
+      position: absolute; inset: -40%;
+      background: conic-gradient(from 0deg, rgba(250,204,21,0.22), rgba(255,42,133,0.22), rgba(0,240,255,0.22), rgba(250,204,21,0.22));
+      animation: plasmaSpin 6s linear infinite;
+    }
+    @keyframes plasmaSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .fx-pulse .fx-pulse-layer {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, transparent 45%, var(--b-border) 130%);
+      opacity: 0.28;
+      animation: pulseRing 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes pulseRing { 0% { opacity: 0.12; } 100% { opacity: 0.45; } }
+
+    .fx-vignette .fx-vignette-layer {
+      position: absolute; inset: 0;
+      box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.85);
+    }
+
+    .fx-aurora .fx-aurora-layer {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(16,185,129,0.28), rgba(56,189,248,0.22), rgba(168,85,247,0.28));
+      background-size: 220% 220%;
+      animation: auroraShift 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes auroraShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+    .fx-bubbles .fx-bubbles-layer {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 18% 75%, rgba(255,255,255,0.28) 5px, transparent 6px),
+        radial-gradient(circle at 48% 90%, rgba(255,255,255,0.22) 8px, transparent 9px),
+        radial-gradient(circle at 78% 80%, rgba(255,255,255,0.25) 6px, transparent 7px);
+      animation: bubblesUp 3s linear infinite;
+    }
+    @keyframes bubblesUp { 0% { transform: translateY(25%); opacity: 0.4; } 100% { transform: translateY(-45%); opacity: 0.9; } }
 
     .banner-hint { font-size: 12px; color: #9ca3af; line-height: 1.5; }
     .status-error { color: #f87171; }
     .status-ok { color: #4ade80; }
 
+    /* Opinie */
     .reviews-section { margin-top: auto; padding-top: 40px; }
     .reviews-divider { border: none; border-top: 1px solid #2b2b2b; margin-bottom: 24px; }
     .reviews-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
@@ -425,7 +598,7 @@
             </button>
             <button type="button" class="main-tile" onclick="openFaceitBanner()">
               <div class="main-tile-title">Baner FACEIT</div>
-              <div class="main-tile-hint">Auto-statystyki i link do OBS</div>
+              <div class="main-tile-hint">LVL + NICK + ELO • Kreator OBS</div>
             </button>
           </div>
         </div>
@@ -460,25 +633,89 @@
             <div class="field-group">
               <label for="faceitNick" class="field-label">Nick z FACEIT</label>
               <div class="field-row">
-                <input id="faceitNick" class="field-input" type="text" placeholder="np. s1mple" value="" onkeydown="if(event.key==='Enter'){fetchAndUpdateFaceit();}">
+                <input id="faceitNick" class="field-input" type="text" placeholder="np. s1mple" onkeydown="if(event.key==='Enter'){fetchAndUpdateFaceit();}">
                 <button type="button" class="btn-primary" onclick="fetchAndUpdateFaceit()">Pobierz</button>
               </div>
-              <span id="faceitFetchStatus" class="banner-hint">Wpisz dokładny nick z FACEIT (wielkość liter ma znaczenie) i kliknij „Pobierz”.</span>
+              <span id="faceitFetchStatus" class="banner-hint">Wpisz nick i kliknij „Pobierz”.</span>
             </div>
 
+            <!-- 1. KOLOR (25 kolorów z podglądem obok każdego) -->
             <div class="field-group">
-              <label for="faceitTheme" class="field-label">Wygląd baneru</label>
-              <select id="faceitTheme" class="field-select" onchange="renderFaceitPreviewAndUrl()">
-                <option value="gold">PROpresets Gold (żółty akcent)</option>
-                <option value="orange">FACEIT Orange</option>
-                <option value="dark">Minimal Dark</option>
-              </select>
+              <div class="field-label">1. Kolor baneru (25 kolorów)</div>
+              <div class="color-picker" id="colorPicker">
+                <button type="button" class="color-trigger" id="colorTrigger" onclick="toggleColorMenu()">
+                  <span class="color-trigger-left">
+                    <span class="color-swatch" id="colorTriggerSwatch"></span>
+                    <span id="colorTriggerLabel">Złoty</span>
+                  </span>
+                  <span>▾</span>
+                </button>
+                <div class="color-menu" id="colorMenu" role="listbox"></div>
+              </div>
             </div>
 
-            <div class="checkbox-row">
-              <label><input type="checkbox" id="showElo" checked onchange="renderFaceitPreviewAndUrl()"> ELO</label>
-              <label><input type="checkbox" id="showKd" checked onchange="renderFaceitPreviewAndUrl()"> K/D</label>
-              <label><input type="checkbox" id="showForm" checked onchange="renderFaceitPreviewAndUrl()"> Forma</label>
+            <!-- 2. ZAOKRĄGLENIE (SUWAK) -->
+            <div class="field-group">
+              <div class="field-header-row">
+                <label for="radiusSlider" class="field-label">2. Zaokrąglenie rogów</label>
+                <span class="field-value-badge" id="radiusValueLabel">14px</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="radiusSlider" class="range-slider" min="0" max="40" step="1" value="14" oninput="onRadiusSliderChange(this.value)">
+                <button type="button" class="pill-mini-btn" id="pillBtn" onclick="togglePillRadius()">Pigułka</button>
+              </div>
+            </div>
+
+            <!-- 3. PRZEZROCZYSTOŚĆ BANERU -->
+            <div class="field-group">
+              <div class="field-header-row">
+                <label for="opacitySlider" class="field-label">3. Przezroczystość baneru</label>
+                <span class="field-value-badge" id="opacityValueLabel">100%</span>
+              </div>
+              <input type="range" id="opacitySlider" class="range-slider" min="10" max="100" step="1" value="100" oninput="onOpacitySliderChange(this.value)">
+            </div>
+
+            <!-- 4. NAPIS NA TŁO BANERU + JEGO PRZEZROCZYSTOŚĆ -->
+            <div class="field-group">
+              <label for="bgTextInput" class="field-label">4. Napis na tle baneru (dowolny)</label>
+              <input id="bgTextInput" class="field-input" type="text" maxlength="28" placeholder="np. PRO, CS2, twój napis..." oninput="renderFaceitPreviewAndUrl()">
+              <div class="field-header-row">
+                <label for="bgTextOpacitySlider" class="field-label">Przezroczystość napisu na tle</label>
+                <span class="field-value-badge" id="bgTextOpacityLabel">14%</span>
+              </div>
+              <input type="range" id="bgTextOpacitySlider" class="range-slider" min="0" max="60" step="1" value="14" oninput="onBgTextOpacityChange(this.value)">
+            </div>
+
+            <!-- 5. KOMPAKTOWOŚĆ -->
+            <div class="field-group">
+              <div class="field-label">5. Kompaktowość (odstępy napisów)</div>
+              <div class="seg-grid" id="compactGroup">
+                <button type="button" class="seg-btn" data-val="tight" onclick="setCompact('tight')">Blisko</button>
+                <button type="button" class="seg-btn active" data-val="normal" onclick="setCompact('normal')">Średnio</button>
+                <button type="button" class="seg-btn" data-val="wide" onclick="setCompact('wide')">Szeroko</button>
+              </div>
+            </div>
+
+            <!-- 6. EFEKTY (14 EFEKTÓW, WIELE NARAZ) -->
+            <div class="field-group">
+              <div class="field-label">6. Efekty (14 efektów, możesz łączyć)</div>
+              <div class="effects-grid">
+                <button type="button" class="effect-btn clear-effect active" id="fxClearBtn" onclick="clearEffects()">⊘ Brak efektów</button>
+                <button type="button" class="effect-btn" data-fx="snow" onclick="toggleEffect('snow')">❄️ Śnieg</button>
+                <button type="button" class="effect-btn" data-fx="drift" onclick="toggleEffect('drift')">🏔️ Zaspy</button>
+                <button type="button" class="effect-btn" data-fx="lights" onclick="toggleEffect('lights')">✨ Światełka</button>
+                <button type="button" class="effect-btn" data-fx="fireworks" onclick="toggleEffect('fireworks')">🎆 Fajerwerki</button>
+                <button type="button" class="effect-btn" data-fx="flash" onclick="toggleEffect('flash')">⚡ Neon błysk</button>
+                <button type="button" class="effect-btn" data-fx="sparks" onclick="toggleEffect('sparks')">🔥 Iskry</button>
+                <button type="button" class="effect-btn" data-fx="scan" onclick="toggleEffect('scan')">📡 Skan laserowy</button>
+                <button type="button" class="effect-btn" data-fx="confetti" onclick="toggleEffect('confetti')">🎉 Konfetti</button>
+                <button type="button" class="effect-btn" data-fx="matrix" onclick="toggleEffect('matrix')">🟩 Matrix</button>
+                <button type="button" class="effect-btn" data-fx="plasma" onclick="toggleEffect('plasma')">🌀 Plazma</button>
+                <button type="button" class="effect-btn" data-fx="pulse" onclick="toggleEffect('pulse')">💓 Pulsowanie</button>
+                <button type="button" class="effect-btn" data-fx="vignette" onclick="toggleEffect('vignette')">🎬 Winieta</button>
+                <button type="button" class="effect-btn" data-fx="aurora" onclick="toggleEffect('aurora')">🌌 Zorza</button>
+                <button type="button" class="effect-btn" data-fx="bubbles" onclick="toggleEffect('bubbles')">🫧 Bąbelki</button>
+              </div>
             </div>
 
             <div class="field-group">
@@ -495,7 +732,7 @@
             <div class="field-label">Podgląd na żywo</div>
             <div class="banner-stage" id="faceitBannerStage"></div>
             <p class="banner-hint">
-              Po wklejeniu linku do OBS (<strong>Browser Source</strong>) pokaże się <strong>tylko sam baner na przezroczystym tle</strong> (szerokość np. <code>560</code>, wysokość <code>120</code>).
+              W OBS dodaj <strong>Browser Source</strong>, wklej link i ustaw np. szerokość <code>700</code>, wysokość <code>130</code>.
             </p>
           </div>
         </div>
@@ -534,24 +771,56 @@
   <script>
     const FACEIT_PROXY_URL = 'https://propresets-faceit.borys-szlachcikowski.workers.dev/?nick=';
 
+    const COLORS_25 = [
+      { id: 'gold', name: 'Złoty', hex: '#facc15', bg: 'linear-gradient(135deg,#151515,#2a2207)', nickFg: '#fff', subFg: '#cbd5e1', eloFg: '#fde047' },
+      { id: 'orange', name: 'Pomarańczowy', hex: '#ff5500', bg: 'linear-gradient(135deg,#16110e,#2f1508)', nickFg: '#fff', subFg: '#cbd5e1', eloFg: '#ff7a33' },
+      { id: 'cyan', name: 'Cyjan', hex: '#00f0ff', bg: 'linear-gradient(135deg,#06131a,#0b2938)', nickFg: '#fff', subFg: '#cbd5e1', eloFg: '#67e8f9' },
+      { id: 'pink', name: 'Neonowy róż', hex: '#ff2a85', bg: 'linear-gradient(135deg,#190818,#340d2d)', nickFg: '#fff', subFg: '#cbd5e1', eloFg: '#ff7eb6' },
+      { id: 'red', name: 'Czerwony', hex: '#ef4444', bg: 'linear-gradient(135deg,#190707,#360b0b)', nickFg: '#fff', subFg: '#cbd5e1', eloFg: '#fca5a5' },
+      { id: 'crimson', name: 'Karmazynowy', hex: '#be123c', bg: 'linear-gradient(135deg,#1c060d,#3d0b1a)', nickFg: '#fff', subFg: '#fecdd3', eloFg: '#fda4af' },
+      { id: 'purple', name: 'Fioletowy', hex: '#a855f7', bg: 'linear-gradient(135deg,#12091f,#281247)', nickFg: '#fff', subFg: '#cbd5e1', eloFg: '#d8b4fe' },
+      { id: 'violet', name: 'Fiołkowy', hex: '#8b5cf6', bg: 'linear-gradient(135deg,#110c24,#25184d)', nickFg: '#fff', subFg: '#ddd6fe', eloFg: '#c4b5fd' },
+      { id: 'magenta', name: 'Magenta', hex: '#e879f9', bg: 'linear-gradient(135deg,#1b0933,#4b1252)', nickFg: '#fff', subFg: '#f5d0fe', eloFg: '#f0abfc' },
+      { id: 'emerald', name: 'Szmaragdowy', hex: '#10b981', bg: 'linear-gradient(135deg,#061712,#0c3126)', nickFg: '#fff', subFg: '#a7f3d0', eloFg: '#6ee7b7' },
+      { id: 'mint', name: 'Miętowy', hex: '#34d399', bg: 'linear-gradient(135deg,#071916,#0d332c)', nickFg: '#fff', subFg: '#ccfbf1', eloFg: '#99f6e4' },
+      { id: 'lime', name: 'Limonkowy', hex: '#a3e635', bg: 'linear-gradient(135deg,#0e1706,#1f330c)', nickFg: '#fff', subFg: '#ecfccb', eloFg: '#d9f99d' },
+      { id: 'blue', name: 'Lodowy błękit', hex: '#38bdf8', bg: 'linear-gradient(135deg,#0a1628,#163159)', nickFg: '#fff', subFg: '#bae6fd', eloFg: '#7dd3fc' },
+      { id: 'royal-blue', name: 'Królewski niebieski', hex: '#2563eb', bg: 'linear-gradient(135deg,#08122b,#14285c)', nickFg: '#fff', subFg: '#bfdbfe', eloFg: '#93c5fd' },
+      { id: 'navy', name: 'Granatowy', hex: '#1e3a8a', bg: 'linear-gradient(135deg,#070d1f,#101d42)', nickFg: '#fff', subFg: '#cbd5e1', eloFg: '#fde047' },
+      { id: 'teal', name: 'Turkusowy', hex: '#14b8a6', bg: 'linear-gradient(135deg,#061818,#0c3333)', nickFg: '#fff', subFg: '#99f6e4', eloFg: '#5eead4' },
+      { id: 'amber', name: 'Bursztynowy', hex: '#f59e0b', bg: 'linear-gradient(135deg,#1a1105,#362208)', nickFg: '#fff', subFg: '#fde68a', eloFg: '#fbbf24' },
+      { id: 'coral', name: 'Koralowy', hex: '#fb7185', bg: 'linear-gradient(135deg,#240c1a,#5c1d24)', nickFg: '#fff', subFg: '#ffe4e6', eloFg: '#fda4af' },
+      { id: 'peach', name: 'Brzoskwiniowy', hex: '#fdba74', bg: 'linear-gradient(135deg,#21130b,#422414)', nickFg: '#fff', subFg: '#ffedd5', eloFg: '#fed7aa' },
+      { id: 'bronze', name: 'Brązowy', hex: '#b45309', bg: 'linear-gradient(135deg,#170e07,#2e1b0d)', nickFg: '#fff', subFg: '#e7e5e4', eloFg: '#f59e0b' },
+      { id: 'silver', name: 'Srebrny', hex: '#cbd5e1', bg: 'linear-gradient(135deg,#14171c,#2a303a)', nickFg: '#f8fafc', subFg: '#cbd5e1', eloFg: '#e2e8f0' },
+      { id: 'carbon', name: 'Karbon', hex: '#52525b', bg: 'linear-gradient(135deg,#0f1115,#1c2028)', nickFg: '#fff', subFg: '#a1a1aa', eloFg: '#f4f4f5' },
+      { id: 'obsidian', name: 'Obsydian', hex: '#18181b', bg: 'linear-gradient(135deg,#09090b,#18181b)', nickFg: '#fff', subFg: '#a1a1aa', eloFg: '#facc15' },
+      { id: 'white', name: 'Arktyczna biel', hex: '#f8fafc', bg: 'linear-gradient(135deg,#f8fafc,#e2e8f0)', nickFg: '#0f172a', subFg: '#475569', eloFg: '#0f172a' },
+      { id: 'glass', name: 'Szkło', hex: 'rgba(255,255,255,0.28)', bg: 'rgba(255,255,255,0.09)', nickFg: '#fff', subFg: '#e2e8f0', eloFg: '#fff' }
+    ];
+
+    const COLOR_MAP = Object.fromEntries(COLORS_25.map(c => [c.id, c]));
+    const VALID_COMPACT = ['tight', 'normal', 'wide'];
+    const VALID_FX = [
+      'snow', 'drift', 'lights', 'fireworks', 'flash', 'sparks',
+      'scan', 'confetti', 'matrix', 'plasma', 'pulse', 'vignette', 'aurora', 'bubbles'
+    ];
+
+    let colorVal = 'gold';
+    let radiusVal = 14;
+    let isPillRadius = false;
+    let opacityVal = 100;
+    let bgTextOpacityVal = 14;
+    let compactVal = 'normal';
+    let selectedEffects = new Set();
+
     const filesByFolder = {
-      'sfx/smutna-muzyka': [],
-      'sfx/wesola-muzyka': [],
-      'vfx/png': [],
-      'vfx/wstawki': [],
-      'streaming/przejscia': [],
-      'streaming/sceny/start': [],
-      'streaming/sceny/przerwa': [],
-      'streaming/sceny/koniec': [],
-      'streaming/sceny/faceit': [],
-      'streaming/sceny/cs2': [],
-      'streaming/sceny/ogolna': [],
-      'streaming/sceny/rozmowy': [],
-      'streaming/sceny/do-ogladania': [],
-      'streaming/inne-elementy/ramki': [],
-      'streaming/inne-elementy/tematyczne/swieta': [],
-      'streaming/inne-elementy/tematyczne/wielkanoc': [],
-      'streaming/inne-elementy/tematyczne/sylwester': [],
+      'sfx/smutna-muzyka': [], 'sfx/wesola-muzyka': [], 'vfx/png': [], 'vfx/wstawki': [],
+      'streaming/przejscia': [], 'streaming/sceny/start': [], 'streaming/sceny/przerwa': [],
+      'streaming/sceny/koniec': [], 'streaming/sceny/faceit': [], 'streaming/sceny/cs2': [],
+      'streaming/sceny/ogolna': [], 'streaming/sceny/rozmowy': [], 'streaming/sceny/do-ogladania': [],
+      'streaming/inne-elementy/ramki': [], 'streaming/inne-elementy/tematyczne/swieta': [],
+      'streaming/inne-elementy/tematyczne/wielkanoc': [], 'streaming/inne-elementy/tematyczne/sylwester': [],
       'streaming/inne-elementy/tematyczne/wakacje': []
     };
 
@@ -622,14 +891,7 @@
     let navigationStack = [];
     let isStreamingRoot = false;
     let searchQuery = '';
-
-    let faceitData = {
-      nick: 'Wpisz nick',
-      lvl: '-',
-      elo: '-',
-      kd: '—',
-      form: 'Ostatnie 5: —'
-    };
+    let faceitData = { nick: 'Wpisz nick', lvl: '-', elo: '-' };
 
     function escapeHtml(text) {
       const div = document.createElement('div');
@@ -637,60 +899,145 @@
       return div.innerHTML;
     }
 
-    function normalizeFaceitPayload(raw, fallbackNick) {
-      const src = raw && typeof raw === 'object' ? (raw.data || raw.payload || raw) : {};
-      const lifetime = src.lifetime || (src.stats && src.stats.lifetime) || {};
-
-      const nick = src.nick || src.nickname || fallbackNick || 'Gracz';
-      const lvl = src.lvl ?? src.level ?? src.skill_level ?? '-';
-      const elo = src.elo ?? src.faceit_elo ?? '-';
-
-      const kdRaw =
-        src.kd ??
-        src.k_d ??
-        src.averageKd ??
-        lifetime['Average K/D Ratio'] ??
-        lifetime.k6 ??
-        lifetime.k5 ??
-        null;
-
-      let kd = '—';
-      if (kdRaw !== null && kdRaw !== undefined && String(kdRaw).trim() !== '') {
-        const num = Number(String(kdRaw).replace(',', '.'));
-        kd = Number.isFinite(num) ? num.toFixed(2) : String(kdRaw);
-      }
-
-      let form = 'Ostatnie 5: —';
-      const rawForm = src.form ?? src.last5 ?? src.recentResults ?? lifetime.s0;
-      if (Array.isArray(rawForm) && rawForm.length > 0) {
-        const mapped = rawForm.slice(0, 5).map(v => {
-          const s = String(v).toUpperCase();
-          if (s === '1' || s === 'W' || s === 'WIN') return 'W';
-          if (s === '0' || s === 'L' || s === 'LOSS') return 'L';
-          return s;
-        });
-        form = 'Ostatnie 5: ' + mapped.join(' ');
-      } else if (typeof rawForm === 'string' && rawForm.trim() !== '') {
-        form = rawForm.startsWith('Ostatnie') ? rawForm : `Ostatnie 5: ${rawForm.trim()}`;
-      }
-
-      return { nick, lvl, elo, kd, form };
+    function getFaceitLevelColor(lvl) {
+      const n = Number(lvl);
+      if (n === 10) return '#fe1f00';
+      if (n === 8 || n === 9) return '#ff6309';
+      if (n >= 4 && n <= 7) return '#ffc800';
+      if (n === 2 || n === 3) return '#1ce400';
+      if (n === 1) return '#e5e7eb';
+      return '#9ca3af';
     }
 
-    function buildBannerMarkup(data, theme, showElo, showKd, showForm) {
-      const safe = normalizeFaceitPayload(data, data && data.nick);
+    function renderColorPicker() {
+      const menu = document.getElementById('colorMenu');
+      if (menu) {
+        menu.innerHTML = COLORS_25.map((c, idx) => `
+          <button type="button" class="color-option${c.id === colorVal ? ' active' : ''}" onclick="selectColor('${c.id}')">
+            <span class="color-swatch" style="background:${escapeHtml(c.hex)}"></span>
+            <span>${idx + 1}. ${escapeHtml(c.name)}</span>
+            <span class="color-code">${escapeHtml(c.hex)}</span>
+          </button>
+        `).join('');
+      }
+      const active = COLOR_MAP[colorVal] || COLORS_25[0];
+      const swatch = document.getElementById('colorTriggerSwatch');
+      const label = document.getElementById('colorTriggerLabel');
+      if (swatch) swatch.style.background = active.hex;
+      if (label) label.textContent = active.name;
+    }
+
+    function toggleColorMenu() {
+      const menu = document.getElementById('colorMenu');
+      if (menu) menu.classList.toggle('open');
+    }
+
+    function selectColor(id) {
+      colorVal = COLOR_MAP[id] ? id : 'gold';
+      const menu = document.getElementById('colorMenu');
+      if (menu) menu.classList.remove('open');
+      renderColorPicker();
+      renderFaceitPreviewAndUrl();
+    }
+
+    function syncRadiusControls() {
+      const slider = document.getElementById('radiusSlider');
+      const label = document.getElementById('radiusValueLabel');
+      const pillBtn = document.getElementById('pillBtn');
+      if (slider) slider.value = String(isPillRadius ? 40 : radiusVal);
+      if (label) label.textContent = isPillRadius ? 'Pigułka (999px)' : `${radiusVal}px`;
+      if (pillBtn) pillBtn.classList.toggle('active', isPillRadius);
+    }
+
+    function onRadiusSliderChange(val) {
+      isPillRadius = false;
+      radiusVal = Math.max(0, Math.min(40, Number(val) || 0));
+      syncRadiusControls();
+      renderFaceitPreviewAndUrl();
+    }
+
+    function togglePillRadius() {
+      isPillRadius = !isPillRadius;
+      syncRadiusControls();
+      renderFaceitPreviewAndUrl();
+    }
+
+    function onOpacitySliderChange(val) {
+      opacityVal = Math.max(10, Math.min(100, Number(val) || 100));
+      const label = document.getElementById('opacityValueLabel');
+      if (label) label.textContent = `${opacityVal}%`;
+      renderFaceitPreviewAndUrl();
+    }
+
+    function onBgTextOpacityChange(val) {
+      bgTextOpacityVal = Math.max(0, Math.min(60, Number(val) || 0));
+      const label = document.getElementById('bgTextOpacityLabel');
+      if (label) label.textContent = `${bgTextOpacityVal}%`;
+      renderFaceitPreviewAndUrl();
+    }
+
+    function setCompact(val) {
+      compactVal = VALID_COMPACT.includes(val) ? val : 'normal';
+      document.querySelectorAll('#compactGroup .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === compactVal));
+      renderFaceitPreviewAndUrl();
+    }
+
+    function syncEffectButtons() {
+      const hasAny = selectedEffects.size > 0;
+      const clearBtn = document.getElementById('fxClearBtn');
+      if (clearBtn) clearBtn.classList.toggle('active', !hasAny);
+      document.querySelectorAll('.effect-btn[data-fx]').forEach(btn => {
+        btn.classList.toggle('active', selectedEffects.has(btn.dataset.fx));
+      });
+    }
+
+    function clearEffects() { selectedEffects.clear(); syncEffectButtons(); renderFaceitPreviewAndUrl(); }
+    function toggleEffect(fx) {
+      if (!VALID_FX.includes(fx)) return;
+      if (selectedEffects.has(fx)) selectedEffects.delete(fx);
+      else selectedEffects.add(fx);
+      syncEffectButtons();
+      renderFaceitPreviewAndUrl();
+    }
+
+    function buildBannerMarkup(data, opts) {
+      const c = COLOR_MAP[opts.color] || COLORS_25[0];
+      const radius = opts.pill ? 999 : Math.max(0, Math.min(40, Number(opts.radius ?? 14) || 0));
+      const opacity = Math.max(0.1, Math.min(1, Number(opts.opacity ?? 100) / 100));
+      const bgText = String(opts.bgText || '').trim();
+      const bgTextOpacity = Math.max(0, Math.min(0.6, Number(opts.bgTextOpacity ?? 14) / 100));
+      const compact = VALID_COMPACT.includes(opts.compact) ? opts.compact : 'normal';
+      const effects = (opts.effects || []).filter(f => VALID_FX.includes(f));
+      const fxClasses = effects.map(f => `fx-${f}`).join(' ');
+      const fxLayers = effects.map(f => `<div class="fx-${f}-layer"></div>`).join('');
+      const lvlColor = getFaceitLevelColor(data.lvl);
+
+      const styleVars = [
+        `--b-radius:${radius}px`,
+        `--b-opacity:${opacity}`,
+        `--b-bg-text-opacity:${bgTextOpacity}`,
+        `--b-bg:${c.bg}`,
+        `--b-border:${c.hex}`,
+        `--b-nick-fg:${c.nickFg}`,
+        `--b-sub-fg:${c.subFg}`,
+        `--b-elo-fg:${c.eloFg}`
+      ].join(';');
+
+      const bgTextHtml = bgText ? `<div class="faceit-bg-text">${escapeHtml(bgText)}</div>` : '';
+
       return `
-        <div class="faceit-banner theme-${escapeHtml(theme)}">
-          <div class="faceit-left">
-            <div class="faceit-lvl">${escapeHtml(safe.lvl)}</div>
-            <div>
-              <div class="faceit-nick">${escapeHtml(safe.nick)}</div>
-              ${showForm ? `<div class="faceit-sub">${escapeHtml(safe.form)}</div>` : ''}
+        <div class="faceit-banner compact-${compact} ${fxClasses}" style="${escapeHtml(styleVars)};">
+          ${bgTextHtml}
+          <div class="fx-layer">${fxLayers}</div>
+          <div class="faceit-content">
+            <div class="faceit-left">
+              <div class="faceit-lvl-circle" style="--lvl-color:${lvlColor};">${escapeHtml(data.lvl ?? '-')}</div>
+              <div class="faceit-nick">${escapeHtml(data.nick || 'Gracz')}</div>
             </div>
-          </div>
-          <div class="faceit-stats">
-            ${showElo ? `<div><div class="faceit-stat-val">${escapeHtml(safe.elo)}</div><div class="faceit-stat-lbl">ELO</div></div>` : ''}
-            ${showKd ? `<div><div class="faceit-stat-val">${escapeHtml(safe.kd)}</div><div class="faceit-stat-lbl">K/D</div></div>` : ''}
+            <div class="faceit-elo-box">
+              <div class="faceit-elo-val">${escapeHtml(data.elo ?? '-')}</div>
+              <div class="faceit-elo-lbl">ELO</div>
+            </div>
           </div>
         </div>
       `;
@@ -702,38 +1049,24 @@
 
       if (FACEIT_PROXY_URL) {
         const res = await fetch(FACEIT_PROXY_URL + encodeURIComponent(cleanNick));
-        if (!res.ok) throw new Error('Nie znaleziono gracza lub błąd proxy.');
-        const json = await res.json();
-        return normalizeFaceitPayload(json, cleanNick);
-      }
-
-      const userRes = await fetch(`https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`);
-      if (!userRes.ok) throw new Error('Nie znaleziono takiego nicku na FACEIT.');
-      const userJson = await userRes.json();
-      const payload = userJson && userJson.payload;
-      if (!payload || !payload.id) throw new Error('Brak danych profilu.');
-
-      const cs2 = (payload.games && (payload.games.cs2 || payload.games.csgo)) || {};
-      const playerId = payload.id;
-      let lifetime = {};
-
-      try {
-        const gameKey = payload.games && payload.games.cs2 ? 'cs2' : 'csgo';
-        const statsRes = await fetch(`https://api.faceit.com/stats/v1/stats/users/${playerId}/games/${gameKey}`);
-        if (statsRes.ok) {
-          const statsJson = await statsRes.json();
-          lifetime = (statsJson && statsJson.lifetime) || {};
+        if (res.ok) {
+          const json = await res.json();
+          const src = json?.data || json?.payload || json || {};
+          const cs2 = src.games?.cs2 || src.games?.csgo || {};
+          return {
+            nick: src.nick || src.nickname || cleanNick,
+            lvl: src.lvl ?? src.level ?? cs2.skill_level ?? '-',
+            elo: src.elo ?? src.faceit_elo ?? cs2.faceit_elo ?? '-'
+          };
         }
-      } catch {
-        lifetime = {};
       }
 
-      return normalizeFaceitPayload({
-        nick: payload.nickname || cleanNick,
-        lvl: cs2.skill_level ?? '-',
-        elo: cs2.faceit_elo ?? '-',
-        lifetime
-      }, cleanNick);
+      const res = await fetch(`https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`);
+      if (!res.ok) throw new Error('Nie znaleziono gracza.');
+      const json = await res.json();
+      const p = json?.payload;
+      const cs2 = p?.games?.cs2 || p?.games?.csgo || {};
+      return { nick: p?.nickname || cleanNick, lvl: cs2.skill_level ?? '-', elo: cs2.faceit_elo ?? '-' };
     }
 
     async function fetchAndUpdateFaceit() {
@@ -744,49 +1077,50 @@
         statusEl.textContent = 'Wpisz nick z FACEIT.';
         return;
       }
-
       statusEl.className = 'banner-hint';
-      statusEl.textContent = 'Pobieranie danych z FACEIT...';
-
+      statusEl.textContent = 'Pobieranie LVL i ELO...';
       try {
         faceitData = await fetchFaceitProfile(nickInput);
         statusEl.className = 'banner-hint status-ok';
-        statusEl.textContent = `Pobrano profil: ${faceitData.nick} (LVL ${faceitData.lvl}, ${faceitData.elo} ELO).`;
+        statusEl.textContent = `Pobrano: ${faceitData.nick} • LVL ${faceitData.lvl} • ${faceitData.elo} ELO`;
       } catch {
-        faceitData = {
-          nick: nickInput,
-          lvl: '?',
-          elo: '—',
-          kd: '—',
-          form: 'Nie udało się pobrać (CORS lub zły nick)'
-        };
+        faceitData = { nick: nickInput, lvl: '?', elo: '—' };
         statusEl.className = 'banner-hint status-error';
-        statusEl.textContent = 'Nie udało się pobrać danych (sprawdź dokładny nick lub czy Worker działa).';
+        statusEl.textContent = 'Nie udało się pobrać profilu (sprawdź nick).';
       }
-
       renderFaceitPreviewAndUrl();
     }
 
     function renderFaceitPreviewAndUrl() {
-      const theme = document.getElementById('faceitTheme').value;
-      const showElo = document.getElementById('showElo').checked;
-      const showKd = document.getElementById('showKd').checked;
-      const showForm = document.getElementById('showForm').checked;
+      const effects = Array.from(selectedEffects);
       const nickForUrl = (document.getElementById('faceitNick').value || faceitData.nick || '').trim();
+      const bgText = (document.getElementById('bgTextInput')?.value || '').trim();
 
       document.getElementById('faceitBannerStage').innerHTML = buildBannerMarkup(
         { ...faceitData, nick: nickForUrl || 'Wpisz nick' },
-        theme, showElo, showKd, showForm
+        {
+          color: colorVal,
+          radius: radiusVal,
+          pill: isPillRadius,
+          opacity: opacityVal,
+          bgText,
+          bgTextOpacity: bgTextOpacityVal,
+          compact: compactVal,
+          effects
+        }
       );
 
       const base = window.location.href.split('?')[0];
       const params = new URLSearchParams({
         overlay: 'faceit',
         nick: nickForUrl,
-        theme,
-        elo: showElo ? '1' : '0',
-        kd: showKd ? '1' : '0',
-        form: showForm ? '1' : '0'
+        color: colorVal,
+        radius: isPillRadius ? 'pill' : String(radiusVal),
+        opacity: String(opacityVal),
+        bgText,
+        bgTextOpacity: String(bgTextOpacityVal),
+        compact: compactVal,
+        fx: effects.join(',')
       });
       document.getElementById('obsOverlayUrl').value = `${base}?${params.toString()}`;
       document.getElementById('copyStatus').textContent = '';
@@ -797,28 +1131,29 @@
       if (params.get('overlay') !== 'faceit') return false;
 
       const nick = (params.get('nick') || '').trim();
-      const themeRaw = params.get('theme') || 'gold';
-      const theme = ['gold', 'orange', 'dark'].includes(themeRaw) ? themeRaw : 'gold';
-      const showElo = params.get('elo') !== '0';
-      const showKd = params.get('kd') !== '0';
-      const showForm = params.get('form') !== '0';
+      const rawRadius = params.get('radius') || '14';
+      const pill = rawRadius === 'pill' || rawRadius === '999';
+      const opts = {
+        color: params.get('color') || 'gold',
+        radius: pill ? 999 : Number(rawRadius || 14),
+        pill,
+        opacity: Number(params.get('opacity') ?? 100),
+        bgText: params.get('bgText') || '',
+        bgTextOpacity: Number(params.get('bgTextOpacity') ?? 14),
+        compact: params.get('compact') || 'normal',
+        effects: (params.get('fx') || '').split(',').filter(Boolean)
+      };
 
       document.body.classList.add('obs-overlay-mode');
       const root = document.getElementById('obsOverlayRoot');
-      root.innerHTML = buildBannerMarkup(
-        { nick: nick || 'Brak nicku', lvl: '...', elo: '...', kd: '...', form: 'Ładowanie statystyk...' },
-        theme, showElo, showKd, showForm
-      );
+      root.innerHTML = buildBannerMarkup({ nick: nick || 'Gracz', lvl: '...', elo: '...' }, opts);
 
       if (nick) {
         try {
           const live = await fetchFaceitProfile(nick);
-          root.innerHTML = buildBannerMarkup(live, theme, showElo, showKd, showForm);
+          root.innerHTML = buildBannerMarkup(live, opts);
         } catch {
-          root.innerHTML = buildBannerMarkup(
-            { nick, lvl: '?', elo: '—', kd: '—', form: 'Błąd pobierania danych' },
-            theme, showElo, showKd, showForm
-          );
+          root.innerHTML = buildBannerMarkup({ nick, lvl: '?', elo: '—' }, opts);
         }
       }
       return true;
@@ -842,11 +1177,7 @@
       ['sfx', 'vfx'].forEach(key => {
         const section = sectionTrees[key];
         section.folders.forEach(folder => {
-          entries.push({
-            node: folder, isInsideTematyczne: false, stack: [section, folder],
-            isStreamingRoot: false, backLabel: `← Wróć do ${section.title}`,
-            breadcrumb: `${section.title} / ${folder.name}`
-          });
+          entries.push({ node: folder, isInsideTematyczne: false, stack: [section, folder], isStreamingRoot: false, backLabel: `← Wróć do ${section.title}`, breadcrumb: `${section.title} / ${folder.name}` });
         });
       });
       function walk(node, stack, insideTematyczne = false) {
@@ -876,23 +1207,9 @@
 
     const subfolderIndex = collectSubfolderIndex();
 
-    function normalizeText(value) {
-      return (value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function handleSearchInput() {
-      searchQuery = document.getElementById('searchInput').value.trim();
-      document.getElementById('clearSearchBtn').hidden = searchQuery.length === 0;
-      renderSearchResults();
-      syncUI();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      searchQuery = '';
-      document.getElementById('clearSearchBtn').hidden = true;
-      syncUI();
-    }
+    function normalizeText(value) { return (value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function handleSearchInput() { searchQuery = document.getElementById('searchInput').value.trim(); document.getElementById('clearSearchBtn').hidden = !searchQuery; renderSearchResults(); syncUI(); }
+    function clearSearch() { document.getElementById('searchInput').value = ''; searchQuery = ''; document.getElementById('clearSearchBtn').hidden = true; syncUI(); }
 
     function renderSearchResults() {
       const container = document.getElementById('searchResults');
@@ -901,9 +1218,7 @@
       const matchingFolders = subfolderIndex.filter(e => normalizeText(e.node.name).includes(q) || normalizeText(e.breadcrumb).includes(q));
       const matchingFiles = [];
       Object.entries(filesByFolder).forEach(([folderPath, items]) => {
-        (items || []).forEach(item => {
-          if (normalizeText(item.name).includes(q) || normalizeText(folderPath).includes(q)) matchingFiles.push({ ...item, folderPath });
-        });
+        (items || []).forEach(item => { if (normalizeText(item.name).includes(q) || normalizeText(folderPath).includes(q)) matchingFiles.push({ ...item, folderPath }); });
       });
       let html = '';
       if (matchingFolders.length > 0) {
@@ -911,13 +1226,7 @@
           matchingFolders.map(entry => {
             const encodedStack = encodeURIComponent(JSON.stringify(entry.stack));
             const icon = entry.node.featured ? '⭐' : (entry.node.icon || '📁');
-            return `<button type="button" class="folder search-folder-card${entry.node.featured ? ' featured' : ''}"
-              data-stack="${encodedStack}" data-back="${entry.backLabel}"
-              data-streaming="${entry.isStreamingRoot ? '1' : '0'}" data-tool="${entry.node.isTool ? '1' : '0'}"
-              onclick="openSearchFolder(this)">
-              <div class="search-folder-top"><span class="folder-icon">${icon}</span><span>${entry.node.name}</span><span class="search-kind-badge">${entry.isInsideTematyczne ? 'PODFOLDER' : 'FOLDER'}</span></div>
-              <span class="search-folder-meta">${entry.breadcrumb}</span>
-            </button>`;
+            return `<button type="button" class="folder search-folder-card${entry.node.featured ? ' featured' : ''}" data-stack="${encodedStack}" data-back="${entry.backLabel}" data-streaming="${entry.isStreamingRoot ? '1' : '0'}" data-tool="${entry.node.isTool ? '1' : '0'}" onclick="openSearchFolder(this)"><div class="search-folder-top"><span class="folder-icon">${icon}</span><span>${entry.node.name}</span><span class="search-kind-badge">${entry.isInsideTematyczne ? 'PODFOLDER' : 'FOLDER'}</span></div><span class="search-folder-meta">${entry.breadcrumb}</span></button>`;
           }).join('') + `</div>`;
       }
       if (matchingFiles.length > 0) {
@@ -938,9 +1247,7 @@
     function renderSectionGrids() {
       ['sfx', 'vfx'].forEach(key => {
         const section = sectionTrees[key];
-        document.getElementById(`${key}-folders`).innerHTML = section.folders
-          .map(folder => renderFolderButton(folder, [section, folder], `← Wróć do ${section.title}`))
-          .join('');
+        document.getElementById(`${key}-folders`).innerHTML = section.folders.map(folder => renderFolderButton(folder, [section, folder], `← Wróć do ${section.title}`)).join('');
       });
     }
 
@@ -948,10 +1255,7 @@
       const icon = node.featured ? '⭐' : (node.icon || '📁');
       return `<button type="button" class="folder${node.featured ? ' featured' : ''}" data-stack="${encodeURIComponent(JSON.stringify(stack))}" data-back="${backLabel}" onclick="handleFolderClick(this)"><span class="folder-icon">${icon}</span><span>${node.name}</span></button>`;
     }
-
-    function handleFolderClick(btn) {
-      openNode(JSON.parse(decodeURIComponent(btn.dataset.stack)), btn.dataset.back);
-    }
+    function handleFolderClick(btn) { openNode(JSON.parse(decodeURIComponent(btn.dataset.stack)), btn.dataset.back); }
 
     function syncUI() {
       const isSearching = searchQuery.length > 0;
@@ -967,12 +1271,11 @@
 
     function openSection(section) { isStreamingRoot = false; navigationStack = [sectionTrees[section]]; currentView = section; syncUI(); }
     function openStreamingRoot(key) { isStreamingRoot = true; const n = streamingRootNodes[key]; if (n.isTool) { openFaceitBanner(); return; } openNode([n], '← Wróć do Streaming'); }
-    function openFaceitBanner() { clearSearch(); isStreamingRoot = true; currentView = 'banner'; renderFaceitPreviewAndUrl(); syncUI(); }
+    function openFaceitBanner() { clearSearch(); isStreamingRoot = true; currentView = 'banner'; renderColorPicker(); syncRadiusControls(); renderFaceitPreviewAndUrl(); syncUI(); }
     function goHome() { clearSearch(); isStreamingRoot = false; navigationStack = []; currentView = 'home'; syncUI(); }
 
     function openNode(stack, backLabel) {
-      navigationStack = stack;
-      currentView = 'folder';
+      navigationStack = stack; currentView = 'folder';
       const currentNode = stack[stack.length - 1];
       document.getElementById('folderBreadcrumb').textContent = (isStreamingRoot ? 'Streaming / ' : '') + stack.map(n => n.title || n.name).join(' / ');
       const backBtn = document.getElementById('backBtn');
@@ -994,17 +1297,12 @@
       if (isStreamingRoot) {
         if (navigationStack.length <= 1) { goHome(); return; }
         const prev = navigationStack.slice(0, -1);
-        const gp = prev[prev.length - 2];
-        openNode(prev, gp ? `← Wróć do ${gp.name || gp.title}` : '← Wróć do Streaming');
+        openNode(prev, prev[prev.length - 2] ? `← Wróć do ${prev[prev.length - 2].name || prev[prev.length - 2].title}` : '← Wróć do Streaming');
         return;
       }
-      if (navigationStack.length <= 2) {
-        const key = navigationStack[0]?.title?.toLowerCase() || 'sfx';
-        navigationStack = [sectionTrees[key]]; currentView = key; syncUI(); return;
-      }
+      if (navigationStack.length <= 2) { const key = navigationStack[0]?.title?.toLowerCase() || 'sfx'; navigationStack = [sectionTrees[key]]; currentView = key; syncUI(); return; }
       const prev = navigationStack.slice(0, -1);
-      const gp = prev[prev.length - 2];
-      openNode(prev, `← Wróć do ${gp.name || gp.title}`);
+      openNode(prev, `← Wróć do ${prev[prev.length - 2].name || prev[prev.length - 2].title}`);
     }
 
     function buildPreviewMarkup(item) {
@@ -1025,16 +1323,7 @@
 
     function renderFileCard(item, folderPath = '') {
       const ext = /^https?:\/\//i.test(item.path) ? ' target="_blank" rel="noopener"' : '';
-      return `<div class="file-card" data-type="${escapeHtml(item.type || '')}" data-path="${escapeHtml(item.path)}" data-name="${escapeHtml(item.name)}" ondblclick="toggleFilePreview(this)">
-        <div class="file-top">
-          <div><span class="file-name">${escapeHtml(item.name)}</span>${folderPath ? `<div class="file-path-hint">${escapeHtml(folderPath)}</div>` : ''}</div>
-          <div class="file-actions">
-            <button type="button" class="btn-preview" onclick="event.stopPropagation(); toggleFilePreview(this.closest('.file-card'))">Podgląd (2× klik)</button>
-            <a class="btn-link" href="${escapeHtml(item.path)}" download${ext} onclick="event.stopPropagation()">Pobierz</a>
-          </div>
-        </div>
-        <div class="file-preview-box" hidden></div>
-      </div>`;
+      return `<div class="file-card" data-type="${escapeHtml(item.type || '')}" data-path="${escapeHtml(item.path)}" data-name="${escapeHtml(item.name)}" ondblclick="toggleFilePreview(this)"><div class="file-top"><div><span class="file-name">${escapeHtml(item.name)}</span>${folderPath ? `<div class="file-path-hint">${escapeHtml(folderPath)}</div>` : ''}</div><div class="file-actions"><button type="button" class="btn-preview" onclick="event.stopPropagation(); toggleFilePreview(this.closest('.file-card'))">Podgląd (2× klik)</button><a class="btn-link" href="${escapeHtml(item.path)}" download${ext} onclick="event.stopPropagation()">Pobierz</a></div></div><div class="file-preview-box" hidden></div></div>`;
     }
 
     function loadReviews() { try { const p = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch { return []; } }
@@ -1063,11 +1352,19 @@
       renderReviews();
     }
 
+    document.addEventListener('click', (e) => {
+      const picker = document.getElementById('colorPicker');
+      const menu = document.getElementById('colorMenu');
+      if (picker && menu && !picker.contains(e.target)) menu.classList.remove('open');
+    });
+
     (async function boot() {
-      const isOverlay = await initObsOverlayModeIfNeeded();
-      if (isOverlay) return;
+      if (await initObsOverlayModeIfNeeded()) return;
       renderSectionGrids();
       renderReviews();
+      renderColorPicker();
+      syncRadiusControls();
+      syncEffectButtons();
       renderFaceitPreviewAndUrl();
       syncUI();
     })();
