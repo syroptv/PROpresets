@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROpresets — Biblioteka SFX i VFX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #facc15;
+      --accent-soft: rgba(250, 204, 21, 0.14);
+      --accent-active-bg: #2a2308;
+      --accent-text: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      padding: 32px 20px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tryb OBS Browser Source: tylko sam baner na przezroczystym tle */
+    body.obs-overlay-mode {
+      background: transparent !important;
+      padding: 0;
+      min-height: auto;
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    body.obs-overlay-mode .container {
+      display: none !important;
+    }
+
+    #obsOverlayRoot {
+      display: none;
+    }
+
+    body.obs-overlay-mode #obsOverlayRoot {
+      display: block;
+      padding: 8px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      flex: 1;
+    }
+
+    .top-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-bottom: 18px;
+    }
+
+    .brand-btn {
+      background: transparent;
+      border: none;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-align: center;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 10px;
+      transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .brand-btn:hover {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .search-input::placeholder { color: #7c7c7c; }
+    .search-input:focus {
+      outline: none;
+      background: #202020;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-soft);
+    }
+
+    .clear-btn {
+      background: #1f1f1f;
+      color: var(--accent-text);
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .clear-btn[hidden],
+    .search-results[hidden],
+    .home-view[hidden],
+    .section-panel[hidden],
+    .folder-view[hidden],
+    .banner-view[hidden],
+    .reviews-section[hidden] {
+      display: none;
+    }
+
+    .search-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin: 18px 0 10px;
+    }
+
+    .search-folder-card { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .search-folder-top { display: flex; align-items: center; gap: 10px; width: 100%; }
+    .search-kind-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #3a3a3a;
+      background: #141414;
+      color: #a3a3a3;
+    }
+    .search-folder-meta { font-size: 12px; color: #9ca3af; font-weight: 400; }
+
+    .back-btn {
+      background: #1f1f1f;
+      color: #f0f0f0;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .back-btn:hover { border-color: var(--accent); }
+
+    .category-block { margin-bottom: 28px; }
+    .section-label {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 10px;
+    }
+
+    .main-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .main-tile {
+      background: #1e1e1e;
+      border: 2px solid #2e2e2e;
+      border-radius: 14px;
+      padding: 28px 22px;
+      color: #f0f0f0;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .main-tile:hover {
+      background: #262626;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .main-tile-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .main-tile-hint { font-size: 13px; color: #9ca3af; }
+
+    .section-title { font-size: 20px; font-weight: 600; color: var(--accent-text); margin-bottom: 18px; }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .folder {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1e1e1e;
+      border: 1px solid #2e2e2e;
+      border-radius: 10px;
+      padding: 18px 16px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .folder:hover { background: #272727; border-color: var(--accent); }
+    .folder.featured { background: var(--accent-active-bg); border-color: var(--accent); color: var(--accent-text); }
+    .folder-icon { font-size: 22px; }
+
+    .folder-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+    .breadcrumb { font-size: 18px; font-weight: 600; color: #e5e7eb; }
+
+    .files-list { display: flex; flex-direction: column; gap: 12px; }
+    .file-card {
+      background: #1e1e1e;
+      border: 1px solid #2e2e2e;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .file-card.preview-open { border-color: var(--accent); }
+    .file-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .file-name { font-weight: 600; font-size: 15px; }
+    .file-path-hint { font-size: 12px; color: #9ca3af; }
+    .file-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-preview {
+      background: #1f1f1f; color: #e5e7eb; border: 1px solid #3d3d3d;
+      border-radius: 6px; padding: 6px 12px; font-family: inherit; font-size: 13px; cursor: pointer;
+    }
+    .btn-link {
+      background: var(--accent); color: #121212; border: 1px solid var(--accent);
+      border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 600; text-decoration: none;
+    }
+    .file-preview-box[hidden] { display: none; }
+    audio { width: 100%; height: 36px; }
+    .file-preview { max-width: 360px; max-height: 220px; border-radius: 6px; border: 1px solid #333; display: block; }
+    .empty-state { background: #181818; border: 1px dashed #333; border-radius: 10px; padding: 24px; color: #a3a3a3; line-height: 1.6; }
+    code { color: var(--accent-text); }
+
+    /* Kreator baneru FACEIT */
+    .banner-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: start; }
+    @media (max-width: 780px) { .banner-grid { grid-template-columns: 1fr; } }
+
+    .banner-controls,
+    .banner-preview-card {
+      background: #181818;
+      border: 1px solid #2e2e2e;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 12px; font-weight: 600; color: #d1d5db; text-transform: uppercase; letter-spacing: 0.7px; }
+    .field-row { display: flex; gap: 8px; }
+    .field-input, .field-select {
+      flex: 1;
+      background: #121212;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f0f0f0;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .checkbox-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #d1d5db; }
+    .checkbox-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    .obs-link-box { display: flex; gap: 8px; flex-wrap: wrap; }
+    .obs-link-input {
+      flex: 1;
+      min-width: 220px;
+      background: #121212;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--accent-text);
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #121212;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .banner-stage {
+      background: repeating-conic-gradient(#1f1f1f 0% 25%, #161616 0% 50%) 50% / 20px 20px;
+      border: 1px dashed #3a3a3a;
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+    }
+
+    .faceit-banner {
+      width: 540px;
+      max-width: 100%;
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, #161616 0%, #241f0b 100%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .faceit-banner.theme-dark { border-color: #52525b; background: linear-gradient(135deg, #111113 0%, #1f1f23 100%); }
+    .faceit-banner.theme-orange { border-color: #ff5500; background: linear-gradient(135deg, #16110e 0%, #2d160a 100%); }
+
+    .faceit-left { display: flex; align-items: center; gap: 14px; }
+    .faceit-lvl {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: #ff5500;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .faceit-nick { font-size: 22px; font-weight: 700; line-height: 1.15; }
+    .faceit-sub { font-size: 12px; color: #d1d5db; margin-top: 3px; }
+    .faceit-stats { display: flex; gap: 14px; text-align: right; }
+    .faceit-stat-val { font-size: 18px; font-weight: 700; color: var(--accent-text); }
+    .faceit-stat-lbl { font-size: 10px; color: #9ca3af; text-transform: uppercase; }
+
+    .banner-hint { font-size: 12px; color: #9ca3af; line-height: 1.5; }
+    .status-error { color: #f87171; }
+    .status-ok { color: #4ade80; }
+
+    /* Opinie */
+    .reviews-section { margin-top: auto; padding-top: 40px; }
+    .reviews-divider { border: none; border-top: 1px solid #2b2b2b; margin-bottom: 24px; }
+    .reviews-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .reviews-title { font-size: 18px; font-weight: 600; color: var(--accent-text); }
+    .reviews-meta-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .reviews-note { font-size: 12px; color: #8c8c8c; }
+    .reviews-reset-btn { background: #1f1f1f; color: #d1d5db; border: 1px solid #3a3a3a; border-radius: 6px; padding: 4px 10px; font-family: inherit; font-size: 12px; cursor: pointer; }
+    .review-form { background: #181818; border: 1px solid #2c2c2c; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .review-form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .review-input, .review-select, .review-textarea { background: #121212; border: 1px solid #333; border-radius: 8px; padding: 10px 12px; color: #f0f0f0; font-family: inherit; font-size: 14px; }
+    .review-input { flex: 1; min-width: 180px; }
+    .review-select { min-width: 140px; }
+    .review-textarea { width: 100%; min-height: 76px; resize: vertical; }
+    .review-submit { align-self: flex-start; background: var(--accent); color: #121212; border: none; border-radius: 8px; padding: 10px 18px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .reviews-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .review-card { background: #1a1a1a; border: 1px solid #2b2b2b; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .review-author { font-weight: 600; font-size: 14px; }
+    .review-stars { color: var(--accent); font-size: 13px; }
+    .review-text { font-size: 13px; line-height: 1.5; color: #d1d5db; }
+    .review-date { font-size: 11px; color: #7c7c7c; }
+  </style>
+</head>
+<body>
+  <div id="obsOverlayRoot"></div>
+
+  <div class="container">
+    <div class="main-content">
+      <div class="top-bar">
+        <button type="button" class="brand-btn" onclick="goHome()" title="Wróć na stronę główną">PROpresets</button>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Szukaj folderu lub pliku (np. wstawki, cs2, smutna, święta)..."
+          autocomplete="off"
+          oninput="handleSearchInput()"
+        >
+        <button type="button" id="clearSearchBtn" class="clear-btn" onclick="clearSearch()" hidden>Wyczyść</button>
+      </div>
+
+      <section id="searchResults" class="search-results" aria-live="polite" hidden></section>
+
+      <main id="homeView" class="home-view">
+        <div class="category-block">
+          <div class="section-label">Montaż</div>
+          <div class="main-tiles">
+            <button type="button" class="main-tile" onclick="openSection('sfx')">
+              <div class="main-tile-title">SFX</div>
+              <div class="main-tile-hint">Otwórz podfoldery dźwiękowe</div>
+            </button>
+            <button type="button" class="main-tile" onclick="openSection('vfx')">
+              <div class="main-tile-title">VFX</div>
+              <div class="main-tile-hint">Otwórz podfoldery wizualne</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="category-block">
+          <div class="section-label">Streaming</div>
+          <div class="main-tiles">
+            <button type="button" class="main-tile" onclick="openStreamingRoot('sceny')">
+              <div class="main-tile-title">Sceny</div>
+              <div class="main-tile-hint">Otwórz podfoldery scenowe</div>
+            </button>
+            <button type="button" class="main-tile" onclick="openStreamingRoot('przejscia')">
+              <div class="main-tile-title">Przejścia</div>
+              <div class="main-tile-hint">Otwórz pliki przejść streamowych</div>
+            </button>
+            <button type="button" class="main-tile" onclick="openStreamingRoot('inne')">
+              <div class="main-tile-title">Inne elementy</div>
+              <div class="main-tile-hint">Otwórz podfoldery z dodatkami</div>
+            </button>
+            <button type="button" class="main-tile" onclick="openFaceitBanner()">
+              <div class="main-tile-title">Baner FACEIT</div>
+              <div class="main-tile-hint">Auto-statystyki i link do OBS</div>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <section id="sfx-panel" class="section-panel" hidden>
+        <div class="section-title">SFX</div>
+        <div class="folders-grid" id="sfx-folders"></div>
+      </section>
+
+      <section id="vfx-panel" class="section-panel" hidden>
+        <div class="section-title">VFX</div>
+        <div class="folders-grid" id="vfx-folders"></div>
+      </section>
+
+      <section id="folderView" class="folder-view" aria-live="polite" hidden>
+        <div class="folder-header">
+          <button type="button" class="back-btn" id="backBtn" onclick="goBack()">← Wróć</button>
+          <div class="breadcrumb" id="folderBreadcrumb"></div>
+        </div>
+        <div id="folderContent"></div>
+      </section>
+
+      <!-- Widok: Streaming / Baner FACEIT -->
+      <section id="bannerView" class="banner-view" aria-live="polite" hidden>
+        <div class="folder-header">
+          <button type="button" class="back-btn" onclick="goHome()">← Wróć na stronę główną</button>
+          <div class="breadcrumb">Streaming / Baner FACEIT</div>
+        </div>
+
+        <div class="banner-grid">
+          <div class="banner-controls">
+            <div class="field-group">
+              <label for="faceitNick" class="field-label">Nick z FACEIT</label>
+              <div class="field-row">
+                <input id="faceitNick" class="field-input" type="text" placeholder="np. s1mple" value="" onkeydown="if(event.key==='Enter'){fetchAndUpdateFaceit();}">
+                <button type="button" class="btn-primary" onclick="fetchAndUpdateFaceit()">Pobierz</button>
+              </div>
+              <span id="faceitFetchStatus" class="banner-hint">Wpisz dokładny nick z FACEIT (wielkość liter ma znaczenie) i kliknij „Pobierz”.</span>
+            </div>
+
+            <div class="field-group">
+              <label for="faceitTheme" class="field-label">Wygląd baneru</label>
+              <select id="faceitTheme" class="field-select" onchange="renderFaceitPreviewAndUrl()">
+                <option value="gold">PROpresets Gold (żółty akcent)</option>
+                <option value="orange">FACEIT Orange</option>
+                <option value="dark">Minimal Dark</option>
+              </select>
+            </div>
+
+            <div class="checkbox-row">
+              <label><input type="checkbox" id="showElo" checked onchange="renderFaceitPreviewAndUrl()"> ELO</label>
+              <label><input type="checkbox" id="showKd" checked onchange="renderFaceitPreviewAndUrl()"> K/D</label>
+              <label><input type="checkbox" id="showForm" checked onchange="renderFaceitPreviewAndUrl()"> Forma</label>
+            </div>
+
+            <div class="field-group">
+              <label for="obsOverlayUrl" class="field-label">Link do OBS (Browser Source)</label>
+              <div class="obs-link-box">
+                <input id="obsOverlayUrl" class="obs-link-input" type="text" readonly>
+                <button type="button" class="btn-primary" onclick="copyObsUrl()">Kopiuj</button>
+              </div>
+              <span id="copyStatus" class="banner-hint"></span>
+            </div>
+          </div>
+
+          <div class="banner-preview-card">
+            <div class="field-label">Podgląd na żywo</div>
+            <div class="banner-stage" id="faceitBannerStage"></div>
+            <p class="banner-hint">
+              Po wklejeniu linku do OBS (<strong>Browser Source</strong>) pokaże się <strong>tylko sam baner na przezroczystym tle</strong> (szerokość np. <code>560</code>, wysokość <code>120</code>).
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer id="reviewsSection" class="reviews-section" aria-label="Opinie użytkowników">
+      <hr class="reviews-divider">
+      <div class="reviews-header">
+        <div class="reviews-title">Opinie</div>
+        <div class="reviews-meta-group">
+          <span class="reviews-note">Zapisywane lokalnie w przeglądarce</span>
+          <button type="button" class="reviews-reset-btn" onclick="resetReviews()">Resetuj lokalne opinie</button>
+        </div>
+      </div>
+
+      <form class="review-form" id="reviewForm" onsubmit="handleReviewSubmit(event)">
+        <div class="review-form-row">
+          <input type="text" id="reviewAuthor" class="review-input" placeholder="Twoje imię lub nick" maxlength="40" required>
+          <select id="reviewRating" class="review-select" aria-label="Ocena">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+            <option value="2">★★☆☆☆ (2/5)</option>
+            <option value="1">★☆☆☆☆ (1/5)</option>
+          </select>
+        </div>
+        <textarea id="reviewText" class="review-textarea" placeholder="Napisz krótką opinię o PROpresets..." maxlength="400" required></textarea>
+        <button type="submit" class="review-submit">Dodaj opinię</button>
+      </form>
+
+      <div id="reviewsList" class="reviews-list"></div>
+    </footer>
+  </div>
+
+  <script>
+    // Opcjonalnie: jeśli kiedyś wrzucisz własny Cloudflare Worker / proxy z kluczem API FACEIT, wklej tu jego adres:
+    // np. const FACEIT_PROXY_URL = 'https://twoj-worker.workers.dev/?nick=';
+    const FACEIT_PROXY_URL = '';
+
+    const filesByFolder = {
+      'sfx/smutna-muzyka': [],
+      'sfx/wesola-muzyka': [],
+      'vfx/png': [],
+      'vfx/wstawki': [],
+      'streaming/przejscia': [],
+      'streaming/sceny/start': [],
+      'streaming/sceny/przerwa': [],
+      'streaming/sceny/koniec': [],
+      'streaming/sceny/faceit': [],
+      'streaming/sceny/cs2': [],
+      'streaming/sceny/ogolna': [],
+      'streaming/sceny/rozmowy': [],
+      'streaming/sceny/do-ogladania': [],
+      'streaming/inne-elementy/ramki': [],
+      'streaming/inne-elementy/tematyczne/swieta': [],
+      'streaming/inne-elementy/tematyczne/wielkanoc': [],
+      'streaming/inne-elementy/tematyczne/sylwester': [],
+      'streaming/inne-elementy/tematyczne/wakacje': []
+    };
+
+    const sectionTrees = {
+      sfx: {
+        title: 'SFX',
+        folders: [
+          { name: 'Smutna muzyka', icon: '😢', path: 'sfx/smutna-muzyka' },
+          { name: 'Wesoła muzyka', icon: '😄', path: 'sfx/wesola-muzyka' },
+          { name: 'Efekty dźwiękowe', icon: '🔊', path: 'sfx/efekty-dzwiekowe' },
+          { name: 'Memowe dźwięki', icon: '🤣', path: 'sfx/memowe-dzwieki' },
+          { name: 'Intro sound', icon: '🎶', path: 'sfx/intro-sound' },
+          { name: 'Outro sound', icon: '🎼', path: 'sfx/outro-sound' }
+        ]
+      },
+      vfx: {
+        title: 'VFX',
+        folders: [
+          { name: 'Memy', icon: '😂', path: 'vfx/memy' },
+          { name: 'Intra', icon: '🎬', path: 'vfx/intra' },
+          { name: 'Outra', icon: '🏁', path: 'vfx/outra' },
+          { name: 'Tła', icon: '🌄', path: 'vfx/tla' },
+          { name: 'Przejścia', icon: '🎞️', path: 'vfx/przejscia' },
+          { name: 'PNG', icon: '🖼️', path: 'vfx/png' },
+          { name: 'Strzałki', icon: '🏹', path: 'vfx/strzalki' },
+          { name: 'Animacje', icon: '✨', path: 'vfx/animacje' },
+          { name: 'Efekty greenscreen', icon: '🟩', path: 'vfx/efekty-greenscreen' },
+          { name: 'Wstawki', icon: '✂️', path: 'vfx/wstawki' }
+        ]
+      }
+    };
+
+    const streamingRootNodes = {
+      sceny: {
+        name: 'Sceny',
+        icon: '🖥️',
+        path: 'streaming/sceny',
+        children: [
+          { name: 'Start', icon: '▶️', path: 'streaming/sceny/start' },
+          { name: 'Przerwa', icon: '⏸️', path: 'streaming/sceny/przerwa' },
+          { name: 'Koniec', icon: '⏹️', path: 'streaming/sceny/koniec' },
+          { name: 'FACEIT', icon: '🎯', path: 'streaming/sceny/faceit' },
+          { name: 'CS2', icon: '🔫', path: 'streaming/sceny/cs2' },
+          { name: 'Ogólna', icon: '📺', path: 'streaming/sceny/ogolna' },
+          { name: 'Rozmowy', icon: '🎙️', path: 'streaming/sceny/rozmowy' },
+          { name: 'Do oglądania', icon: '🍿', path: 'streaming/sceny/do-ogladania' }
+        ]
+      },
+      przejscia: { name: 'Przejścia', icon: '⚡', path: 'streaming/przejscia', leafOnly: true },
+      inne: {
+        name: 'Inne elementy',
+        icon: '🧩',
+        path: 'streaming/inne-elementy',
+        children: [
+          {
+            name: 'Tematyczne',
+            path: 'streaming/inne-elementy/tematyczne',
+            featured: true,
+            children: [
+              { name: 'Święta', icon: '🎄', path: 'streaming/inne-elementy/tematyczne/swieta' },
+              { name: 'Wielkanoc', icon: '🐣', path: 'streaming/inne-elementy/tematyczne/wielkanoc' },
+              { name: 'Sylwester', icon: '🎆', path: 'streaming/inne-elementy/tematyczne/sylwester' },
+              { name: 'Wakacje', icon: '🏖️', path: 'streaming/inne-elementy/tematyczne/wakacje' }
+            ]
+          },
+          { name: 'Ramki', icon: '🖼️', path: 'streaming/inne-elementy/ramki' }
+        ]
+      },
+      banerFaceit: { name: 'Baner FACEIT', icon: '🏆', path: 'streaming/baner-faceit', isTool: true }
+    };
+
+    const REVIEWS_STORAGE_KEY = 'propresets_reviews_v1';
+    let currentView = 'home';
+    let navigationStack = [];
+    let isStreamingRoot = false;
+    let searchQuery = '';
+
+    // Aktualny stan danych gracza pobranych z FACEIT
+    let faceitData = {
+      nick: 'Wpisz nick',
+      lvl: '-',
+      elo: '-',
+      kd: '-',
+      form: 'Ostatnie 5: —'
+    };
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = String(text ?? '');
+      return div.innerHTML;
+    }
+
+    function buildBannerMarkup(data, theme, showElo, showKd, showForm) {
+      return `
+        <div class="faceit-banner theme-${escapeHtml(theme)}">
+          <div class="faceit-left">
+            <div class="faceit-lvl">${escapeHtml(data.lvl)}</div>
+            <div>
+              <div class="faceit-nick">${escapeHtml(data.nick)}</div>
+              ${showForm ? `<div class="faceit-sub">${escapeHtml(data.form)}</div>` : ''}
+            </div>
+          </div>
+          <div class="faceit-stats">
+            ${showElo ? `<div><div class="faceit-stat-val">${escapeHtml(data.elo)}</div><div class="faceit-stat-lbl">ELO</div></div>` : ''}
+            ${showKd ? `<div><div class="faceit-stat-val">${escapeHtml(data.kd)}</div><div class="faceit-stat-lbl">K/D</div></div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    async function fetchFaceitProfile(nick) {
+      const cleanNick = (nick || '').trim();
+      if (!cleanNick) throw new Error('Wpisz nick z FACEIT.');
+
+      // 1) Jeśli podano własne proxy, użyj go
+      if (FACEIT_PROXY_URL) {
+        const res = await fetch(FACEIT_PROXY_URL + encodeURIComponent(cleanNick));
+        if (!res.ok) throw new Error('Nie znaleziono gracza lub błąd proxy.');
+        return await res.json();
+      }
+
+      // 2) Próba bezpośrednia z publicznego API FACEIT
+      const userRes = await fetch(`https://api.faceit.com/users/v1/nicknames/${encodeURIComponent(cleanNick)}`);
+      if (!userRes.ok) throw new Error('Nie znaleziono takiego nicku na FACEIT.');
+      const userJson = await userRes.json();
+      const payload = userJson && userJson.payload;
+      if (!payload || !payload.id) throw new Error('Brak danych profilu.');
+
+      const cs2 = (payload.games && (payload.games.cs2 || payload.games.csgo)) || {};
+      const playerId = payload.id;
+      const lvl = cs2.skill_level ?? '-';
+      const elo = cs2.faceit_elo ?? '-';
+
+      let kd = '-';
+      let form = 'Ostatnie 5: —';
+
+      try {
+        const gameKey = payload.games && payload.games.cs2 ? 'cs2' : 'csgo';
+        const statsRes = await fetch(`https://api.faceit.com/stats/v1/stats/users/${playerId}/games/${gameKey}`);
+        if (statsRes.ok) {
+          const statsJson = await statsRes.json();
+          const lifetime = statsJson && statsJson.lifetime;
+          if (lifetime) {
+            if (lifetime.k6 != null) kd = String(lifetime.k6);
+            else if (lifetime.k5 != null) kd = String(lifetime.k5);
+            if (Array.isArray(lifetime.s0) && lifetime.s0.length > 0) {
+              form = 'Ostatnie 5: ' + lifetime.s0.map(v => (v === '1' ? 'W' : 'L')).join(' ');
+            }
+          }
+        }
+      } catch {
+        // Jeśli endpoint statystyk nie odpowie, zostawiamy LVL i ELO
+      }
+
+      return {
+        nick: payload.nickname || cleanNick,
+        lvl,
+        elo,
+        kd,
+        form
+      };
+    }
+
+    async function fetchAndUpdateFaceit() {
+      const nickInput = document.getElementById('faceitNick').value.trim();
+      const statusEl = document.getElementById('faceitFetchStatus');
+      if (!nickInput) {
+        statusEl.className = 'banner-hint status-error';
+        statusEl.textContent = 'Wpisz nick z FACEIT.';
+        return;
+      }
+
+      statusEl.className = 'banner-hint';
+      statusEl.textContent = 'Pobieranie danych z FACEIT...';
+
+      try {
+        faceitData = await fetchFaceitProfile(nickInput);
+        statusEl.className = 'banner-hint status-ok';
+        statusEl.textContent = `Pobrano profil: ${faceitData.nick} (LVL ${faceitData.lvl}, ${faceitData.elo} ELO).`;
+      } catch (err) {
+        faceitData = {
+          nick: nickInput,
+          lvl: '?',
+          elo: '—',
+          kd: '—',
+          form: 'Nie udało się pobrać (CORS lub zły nick)'
+        };
+        statusEl.className = 'banner-hint status-error';
+        statusEl.textContent = 'Nie udało się pobrać danych wprost z przeglądarki (FACEIT bywa blokowane przez CORS lub podano zły nick).';
+      }
+
+      renderFaceitPreviewAndUrl();
+    }
+
+    function renderFaceitPreviewAndUrl() {
+      const theme = document.getElementById('faceitTheme').value;
+      const showElo = document.getElementById('showElo').checked;
+      const showKd = document.getElementById('showKd').checked;
+      const showForm = document.getElementById('showForm').checked;
+      const nickForUrl = (document.getElementById('faceitNick').value || faceitData.nick || '').trim();
+
+      document.getElementById('faceitBannerStage').innerHTML = buildBannerMarkup(
+        { ...faceitData, nick: nickForUrl || 'Wpisz nick' },
+        theme,
+        showElo,
+        showKd,
+        showForm
+      );
+
+      const base = window.location.href.split('?')[0];
+      const params = new URLSearchParams({
+        overlay: 'faceit',
+        nick: nickForUrl,
+        theme,
+        elo: showElo ? '1' : '0',
+        kd: showKd ? '1' : '0',
+        form: showForm ? '1' : '0'
+      });
+      document.getElementById('obsOverlayUrl').value = `${base}?${params.toString()}`;
+      document.getElementById('copyStatus').textContent = '';
+    }
+
+    async function initObsOverlayModeIfNeeded() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('overlay') !== 'faceit') return false;
+
+      const nick = (params.get('nick') || '').trim();
+      const themeRaw = params.get('theme') || 'gold';
+      const theme = ['gold', 'orange', 'dark'].includes(themeRaw) ? themeRaw : 'gold';
+      const showElo = params.get('elo') !== '0';
+      const showKd = params.get('kd') !== '0';
+      const showForm = params.get('form') !== '0';
+
+      document.body.classList.add('obs-overlay-mode');
+      const root = document.getElementById('obsOverlayRoot');
+      root.innerHTML = buildBannerMarkup(
+        { nick: nick || 'Brak nicku', lvl: '...', elo: '...', kd: '...', form: 'Ładowanie statystyk...' },
+        theme,
+        showElo,
+        showKd,
+        showForm
+      );
+
+      if (nick) {
+        try {
+          const live = await fetchFaceitProfile(nick);
+          root.innerHTML = buildBannerMarkup(live, theme, showElo, showKd, showForm);
+        } catch {
+          root.innerHTML = buildBannerMarkup(
+            { nick, lvl: '?', elo: '—', kd: '—', form: 'Błąd pobierania danych' },
+            theme,
+            showElo,
+            showKd,
+            showForm
+          );
+        }
+      }
+      return true;
+    }
+
+    async function copyObsUrl() {
+      const input = document.getElementById('obsOverlayUrl');
+      const status = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = 'Skopiowano link do OBS!';
+      } catch {
+        input.select();
+        document.execCommand('copy');
+        status.textContent = 'Zaznaczono link — naciśnij Ctrl/Cmd+C.';
+      }
+    }
+
+    function collectSubfolderIndex() {
+      const entries = [];
+      ['sfx', 'vfx'].forEach(key => {
+        const section = sectionTrees[key];
+        section.folders.forEach(folder => {
+          entries.push({
+            node: folder, isInsideTematyczne: false, stack: [section, folder],
+            isStreamingRoot: false, backLabel: `← Wróć do ${section.title}`,
+            breadcrumb: `${section.title} / ${folder.name}`
+          });
+        });
+      });
+      function walk(node, stack, insideTematyczne = false) {
+        if (!Array.isArray(node.children)) return;
+        node.children.forEach(child => {
+          const nextStack = [...stack, child];
+          const parent = nextStack[nextStack.length - 2];
+          entries.push({
+            node: child,
+            isInsideTematyczne: insideTematyczne || node.path === 'streaming/inne-elementy/tematyczne',
+            stack: nextStack, isStreamingRoot: true,
+            backLabel: parent ? `← Wróć do ${parent.name}` : '← Wróć do Streaming',
+            breadcrumb: 'Streaming / ' + nextStack.map(n => n.name).join(' / ')
+          });
+          walk(child, nextStack, insideTematyczne || node.path === 'streaming/inne-elementy/tematyczne');
+        });
+      }
+      Object.values(streamingRootNodes).forEach(rootNode => {
+        if (rootNode.isTool) {
+          entries.push({ node: rootNode, isInsideTematyczne: false, stack: [rootNode], isStreamingRoot: true, backLabel: '← Wróć na stronę główną', breadcrumb: `Streaming / ${rootNode.name}` });
+          return;
+        }
+        walk(rootNode, [rootNode], false);
+      });
+      return entries;
+    }
+
+    const subfolderIndex = collectSubfolderIndex();
+
+    function normalizeText(value) {
+      return (value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function handleSearchInput() {
+      searchQuery = document.getElementById('searchInput').value.trim();
+      document.getElementById('clearSearchBtn').hidden = searchQuery.length === 0;
+      renderSearchResults();
+      syncUI();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').hidden = true;
+      syncUI();
+    }
+
+    function renderSearchResults() {
+      const container = document.getElementById('searchResults');
+      if (!searchQuery) { container.hidden = true; container.innerHTML = ''; return; }
+      const q = normalizeText(searchQuery);
+      const matchingFolders = subfolderIndex.filter(e => normalizeText(e.node.name).includes(q) || normalizeText(e.breadcrumb).includes(q));
+      const matchingFiles = [];
+      Object.entries(filesByFolder).forEach(([folderPath, items]) => {
+        (items || []).forEach(item => {
+          if (normalizeText(item.name).includes(q) || normalizeText(folderPath).includes(q)) matchingFiles.push({ ...item, folderPath });
+        });
+      });
+      let html = '';
+      if (matchingFolders.length > 0) {
+        html += `<div class="search-section-title">Foldery (${matchingFolders.length})</div><div class="folders-grid">` +
+          matchingFolders.map(entry => {
+            const encodedStack = encodeURIComponent(JSON.stringify(entry.stack));
+            const icon = entry.node.featured ? '⭐' : (entry.node.icon || '📁');
+            return `<button type="button" class="folder search-folder-card${entry.node.featured ? ' featured' : ''}"
+              data-stack="${encodedStack}" data-back="${entry.backLabel}"
+              data-streaming="${entry.isStreamingRoot ? '1' : '0'}" data-tool="${entry.node.isTool ? '1' : '0'}"
+              onclick="openSearchFolder(this)">
+              <div class="search-folder-top"><span class="folder-icon">${icon}</span><span>${entry.node.name}</span><span class="search-kind-badge">${entry.isInsideTematyczne ? 'PODFOLDER' : 'FOLDER'}</span></div>
+              <span class="search-folder-meta">${entry.breadcrumb}</span>
+            </button>`;
+          }).join('') + `</div>`;
+      }
+      if (matchingFiles.length > 0) {
+        html += `<div class="search-section-title">Pliki (${matchingFiles.length})</div><div class="files-list">` + matchingFiles.map(i => renderFileCard(i, i.folderPath)).join('') + `</div>`;
+      }
+      container.innerHTML = html || `<div class="empty-state">Brak wyników dla frazy <code>${escapeHtml(searchQuery)}</code>.</div>`;
+      container.hidden = false;
+    }
+
+    function openSearchFolder(btn) {
+      const isTool = btn.dataset.tool === '1';
+      clearSearch();
+      if (isTool) { openFaceitBanner(); return; }
+      isStreamingRoot = btn.dataset.streaming === '1';
+      openNode(JSON.parse(decodeURIComponent(btn.dataset.stack)), btn.dataset.back);
+    }
+
+    function renderSectionGrids() {
+      ['sfx', 'vfx'].forEach(key => {
+        const section = sectionTrees[key];
+        document.getElementById(`${key}-folders`).innerHTML = section.folders
+          .map(folder => renderFolderButton(folder, [section, folder], `← Wróć do ${section.title}`))
+          .join('');
+      });
+    }
+
+    function renderFolderButton(node, stack, backLabel) {
+      const icon = node.featured ? '⭐' : (node.icon || '📁');
+      return `<button type="button" class="folder${node.featured ? ' featured' : ''}" data-stack="${encodeURIComponent(JSON.stringify(stack))}" data-back="${backLabel}" onclick="handleFolderClick(this)"><span class="folder-icon">${icon}</span><span>${node.name}</span></button>`;
+    }
+
+    function handleFolderClick(btn) {
+      openNode(JSON.parse(decodeURIComponent(btn.dataset.stack)), btn.dataset.back);
+    }
+
+    function syncUI() {
+      const isSearching = searchQuery.length > 0;
+      const isHome = !isSearching && currentView === 'home';
+      document.getElementById('searchResults').hidden = !isSearching;
+      document.getElementById('homeView').hidden = !isHome;
+      document.getElementById('sfx-panel').hidden = isSearching || currentView !== 'sfx';
+      document.getElementById('vfx-panel').hidden = isSearching || currentView !== 'vfx';
+      document.getElementById('folderView').hidden = isSearching || currentView !== 'folder';
+      document.getElementById('bannerView').hidden = isSearching || currentView !== 'banner';
+      document.getElementById('reviewsSection').hidden = !isHome;
+    }
+
+    function openSection(section) { isStreamingRoot = false; navigationStack = [sectionTrees[section]]; currentView = section; syncUI(); }
+    function openStreamingRoot(key) { isStreamingRoot = true; const n = streamingRootNodes[key]; if (n.isTool) { openFaceitBanner(); return; } openNode([n], '← Wróć do Streaming'); }
+    function openFaceitBanner() { clearSearch(); isStreamingRoot = true; currentView = 'banner'; renderFaceitPreviewAndUrl(); syncUI(); }
+    function goHome() { clearSearch(); isStreamingRoot = false; navigationStack = []; currentView = 'home'; syncUI(); }
+
+    function openNode(stack, backLabel) {
+      navigationStack = stack;
+      currentView = 'folder';
+      const currentNode = stack[stack.length - 1];
+      document.getElementById('folderBreadcrumb').textContent = (isStreamingRoot ? 'Streaming / ' : '') + stack.map(n => n.title || n.name).join(' / ');
+      const backBtn = document.getElementById('backBtn');
+      backBtn.hidden = stack.length <= 1;
+      if (stack.length > 1) backBtn.textContent = backLabel;
+      const content = document.getElementById('folderContent');
+      if (!currentNode.leafOnly && Array.isArray(currentNode.children) && currentNode.children.length > 0) {
+        content.innerHTML = `<div class="folders-grid">${currentNode.children.map(child => renderFolderButton(child, [...stack, child], `← Wróć do ${currentNode.name}`)).join('')}</div>`;
+      } else {
+        const items = filesByFolder[currentNode.path] || [];
+        content.innerHTML = items.length === 0
+          ? `<div class="empty-state">Ten folder jest jeszcze pusty. Wrzuć pliki do <code>${currentNode.path}/</code> obok <code>index.html</code> i dopisz je w <code>filesByFolder</code>.</div>`
+          : `<div class="files-list">${items.map(item => renderFileCard(item)).join('')}</div>`;
+      }
+      syncUI();
+    }
+
+    function goBack() {
+      if (isStreamingRoot) {
+        if (navigationStack.length <= 1) { goHome(); return; }
+        const prev = navigationStack.slice(0, -1);
+        const gp = prev[prev.length - 2];
+        openNode(prev, gp ? `← Wróć do ${gp.name || gp.title}` : '← Wróć do Streaming');
+        return;
+      }
+      if (navigationStack.length <= 2) {
+        const key = navigationStack[0]?.title?.toLowerCase() || 'sfx';
+        navigationStack = [sectionTrees[key]]; currentView = key; syncUI(); return;
+      }
+      const prev = navigationStack.slice(0, -1);
+      const gp = prev[prev.length - 2];
+      openNode(prev, `← Wróć do ${gp.name || gp.title}`);
+    }
+
+    function buildPreviewMarkup(item) {
+      const p = escapeHtml(item.path), n = escapeHtml(item.name);
+      if (item.type === 'audio') return `<audio controls preload="metadata" src="${p}"></audio>`;
+      if (item.type === 'image') return `<img class="file-preview" src="${p}" alt="${n}">`;
+      if (item.type === 'video') return `<video class="file-preview" controls preload="metadata" src="${p}"></video>`;
+      return `<div class="banner-hint">Brak podglądu dla tego typu pliku. Kliknij „Pobierz”.</div>`;
+    }
+
+    function toggleFilePreview(card) {
+      const box = card.querySelector('.file-preview-box');
+      const btn = card.querySelector('.btn-preview');
+      if (!box) return;
+      if (!box.hidden) { box.innerHTML = ''; box.hidden = true; card.classList.remove('preview-open'); if (btn) btn.textContent = 'Podgląd (2× klik)'; }
+      else { box.innerHTML = buildPreviewMarkup({ type: card.dataset.type, path: card.dataset.path, name: card.dataset.name }); box.hidden = false; card.classList.add('preview-open'); if (btn) btn.textContent = 'Ukryj podgląd'; }
+    }
+
+    function renderFileCard(item, folderPath = '') {
+      const ext = /^https?:\/\//i.test(item.path) ? ' target="_blank" rel="noopener"' : '';
+      return `<div class="file-card" data-type="${escapeHtml(item.type || '')}" data-path="${escapeHtml(item.path)}" data-name="${escapeHtml(item.name)}" ondblclick="toggleFilePreview(this)">
+        <div class="file-top">
+          <div><span class="file-name">${escapeHtml(item.name)}</span>${folderPath ? `<div class="file-path-hint">${escapeHtml(folderPath)}</div>` : ''}</div>
+          <div class="file-actions">
+            <button type="button" class="btn-preview" onclick="event.stopPropagation(); toggleFilePreview(this.closest('.file-card'))">Podgląd (2× klik)</button>
+            <a class="btn-link" href="${escapeHtml(item.path)}" download${ext} onclick="event.stopPropagation()">Pobierz</a>
+          </div>
+        </div>
+        <div class="file-preview-box" hidden></div>
+      </div>`;
+    }
+
+    function loadReviews() { try { const p = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch { return []; } }
+    function saveReviews(r) { localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(r)); }
+    function resetReviews() { localStorage.removeItem(REVIEWS_STORAGE_KEY); renderReviews(); }
+    function renderReviews() {
+      const list = document.getElementById('reviewsList');
+      const reviews = loadReviews();
+      if (!reviews.length) { list.innerHTML = `<div class="empty-state">Brak opinii. Bądź pierwszą osobą, która zostawi komentarz!</div>`; return; }
+      list.innerHTML = reviews.map(r => {
+        const sc = Math.max(1, Math.min(5, Number(r.rating) || 5));
+        return `<article class="review-card"><div class="review-card-top"><span class="review-author">${escapeHtml(r.author)}</span><span class="review-stars">${'★'.repeat(sc)}${'☆'.repeat(5 - sc)}</span></div><p class="review-text">${escapeHtml(r.text)}</p><div class="review-date">${escapeHtml(r.date || '')}</div></article>`;
+      }).join('');
+    }
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      if (currentView !== 'home' || searchQuery.length > 0) return;
+      const author = document.getElementById('reviewAuthor').value.trim();
+      const text = document.getElementById('reviewText').value.trim();
+      const rating = Number(document.getElementById('reviewRating').value) || 5;
+      if (!author || !text) return;
+      const reviews = loadReviews();
+      reviews.unshift({ author, rating, text, date: new Date().toLocaleDateString('pl-PL') });
+      saveReviews(reviews);
+      e.target.reset();
+      renderReviews();
+    }
+
+    (async function boot() {
+      const isOverlay = await initObsOverlayModeIfNeeded();
+      if (isOverlay) return;
+      renderSectionGrids();
+      renderReviews();
+      renderFaceitPreviewAndUrl();
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
